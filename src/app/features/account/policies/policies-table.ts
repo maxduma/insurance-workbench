@@ -119,7 +119,7 @@ export class PoliciesTable {
       ariaLabelledBy: 'policy-dialog-title',
       panelClass: 'app-dialog-panel',
       backdropClass: 'app-dialog-backdrop',
-      autoFocus: 'first-tabbable',
+      autoFocus: '#policy-no',
       restoreFocus: true,
     });
   }

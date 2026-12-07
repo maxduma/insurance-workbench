@@ -92,7 +92,9 @@ export class PolicyFormDialog {
 
   protected showError(name: keyof typeof this.form.controls): boolean {
     const control = this.form.controls[name];
-    return control.invalid && (control.touched || this.submitted());
+    // A taken number is reported as soon as the server answers, not only on blur.
+    const asyncFeedback = control.dirty && control.hasError('policyNoTaken');
+    return control.invalid && (control.touched || this.submitted() || asyncFeedback);
   }
 
   protected showDatesError(): boolean {

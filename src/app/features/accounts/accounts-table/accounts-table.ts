@@ -175,7 +175,7 @@ export class AccountsTable {
 
   protected onRowKeydown(event: KeyboardEvent, index: number, account: Account): void {
     const rows = this.rowElements();
-    let next: number | null = null;
+    let next: number;
     switch (event.key) {
       case 'Enter':
       case ' ':
