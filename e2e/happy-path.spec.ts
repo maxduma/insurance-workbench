@@ -21,7 +21,7 @@ test('underwriter finds an account, keeps filters on reload and adds a policy', 
 
   // Account page is prefetched by the resolver.
   await row.click();
-  await expect(page).toHaveURL(/\/accounts\/103$/);
+  await expect(page).toHaveURL(/\/accounts\/104$/);
   await expect(
     page.getByRole('heading', { level: 1, name: 'Maritime Logistics Corp' }),
   ).toBeVisible();
@@ -53,8 +53,8 @@ test('underwriter finds an account, keeps filters on reload and adds a policy', 
 
 test('viewer role is kept out of account details by the guard', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('iw.role', 'viewer'));
-  await page.goto('/accounts/103');
-  await expect(page).toHaveURL(/\/forbidden\?from=%2Faccounts%2F103$/);
+  await page.goto('/accounts/104');
+  await expect(page).toHaveURL(/\/forbidden\?from=%2Faccounts%2F104$/);
   await page.getByRole('button', { name: 'Switch to underwriter' }).click();
   await expect(
     page.getByRole('heading', { level: 1, name: 'Maritime Logistics Corp' }),

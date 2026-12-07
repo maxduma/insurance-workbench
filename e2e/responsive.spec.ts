@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const PAGES = [
   { path: '/dashboard', ready: 'My accounts' },
-  { path: '/accounts/103', ready: 'Policies' },
+  { path: '/accounts/104', ready: 'Policies' },
 ];
 
 for (const width of [768, 1024, 1280]) {
