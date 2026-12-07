@@ -76,5 +76,11 @@ describe('accounts query <-> URL', () => {
     expect(params.get('_order')).toBe('asc,desc');
     expect(params.get('_page')).toBe('2');
     expect(params.get('_limit')).toBe('5');
+    expect(params.has('owner')).toBe(false);
+  });
+
+  it('adds the owner filter for "My accounts"', () => {
+    const params = toAccountsHttpParams(DEFAULT_ACCOUNTS_QUERY, 'Arthur Reed');
+    expect(params.get('owner')).toBe('Arthur Reed');
   });
 });

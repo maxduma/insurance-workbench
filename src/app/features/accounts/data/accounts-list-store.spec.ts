@@ -26,8 +26,30 @@ describe('AccountsListStore', () => {
 
   afterEach(() => backend.verify());
 
+  it('waits for its scope before requesting anything', () => {
+    TestBed.tick();
+    backend.expectNone((r) => r.url === '/api/accounts');
+    store.scope.set('all');
+    TestBed.tick();
+    const req = backend.expectOne((r) => r.url === '/api/accounts');
+    expect(req.request.params.has('owner')).toBe(false);
+    req.flush([], { headers: { 'X-Total-Count': '0' } });
+  });
+
+  it('limits "mine" to the signed-in user\'s accounts', () => {
+    store.scope.set('mine');
+    TestBed.tick();
+    backend.expectNone((r) => r.url === '/api/accounts');
+    backend.expectOne('/api/me').flush({ id: 1, firstName: 'Arthur', lastName: 'Reed' });
+    TestBed.tick();
+    const req = backend.expectOne((r) => r.url === '/api/accounts');
+    expect(req.request.params.get('owner')).toBe('Arthur Reed');
+    req.flush([], { headers: { 'X-Total-Count': '0' } });
+  });
+
   it('restores its query from the URL', () => {
     expect(store.query()).toMatchObject({ q: 'acme', page: 2 });
+    store.scope.set('all');
     TestBed.tick();
     const req = backend.expectOne((r) => r.url === '/api/accounts');
     expect(req.request.params.get('q')).toBe('acme');
@@ -36,6 +58,7 @@ describe('AccountsListStore', () => {
   });
 
   it('cancels the stale request when the query changes (last request wins)', () => {
+    store.scope.set('all');
     TestBed.tick();
     const first = backend.expectOne((r) => r.url === '/api/accounts');
 

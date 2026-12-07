@@ -62,7 +62,7 @@ import { WorkQueue } from './work-queue/work-queue';
         <app-quick-actions />
         <app-market-intel />
       </div>
-      <app-accounts-table heading="My accounts" />
+      <app-accounts-table heading="My accounts" scope="mine" />
     </div>
   `,
 })
