@@ -18,6 +18,7 @@
       </button>
       <button type="button" class="btn btn--outline" [cdkMenuTriggerFor]="groupMenu">Group</button>
       <button
+        #addButton
         type="button"
         class="btn btn--primary btn--sm toolbar__add"
         [disabled]="!store.canEdit()"
@@ -136,12 +137,13 @@
                     </td>
                     <td class="actions">
                       <button
+                        #kebab
                         type="button"
                         class="icon-btn"
                         [disabled]="saving"
                         [attr.aria-label]="'Actions for ' + policy.lob + ' ' + policy.policyNo"
                         [cdkMenuTriggerFor]="rowMenu"
-                        [cdkMenuTriggerData]="{ $implicit: policy }"
+                        [cdkMenuTriggerData]="{ $implicit: policy, trigger: kebab }"
                       >
                         <app-icon name="more" [size]="24" />
                       </button>
@@ -200,14 +202,14 @@
   </div>
 </section>
 
-<ng-template #rowMenu let-policy>
+<ng-template #rowMenu let-policy let-trigger="trigger">
   <div class="menu" cdkMenu>
     <button
       type="button"
       class="menu__item"
       cdkMenuItem
       [cdkMenuItemDisabled]="!store.canEdit()"
-      (cdkMenuItemTriggered)="openForm(policy)"
+      (cdkMenuItemTriggered)="openForm(policy, trigger)"
     >
       <app-icon name="edit" [size]="16" /> Edit policy
     </button>
@@ -216,7 +218,7 @@
       class="menu__item menu__item--danger"
       cdkMenuItem
       [cdkMenuItemDisabled]="!store.canEdit()"
-      (cdkMenuItemTriggered)="confirmDelete(policy)"
+      (cdkMenuItemTriggered)="confirmDelete(policy, trigger)"
     >
       <app-icon name="trash" [size]="16" /> Delete policy
     </button>

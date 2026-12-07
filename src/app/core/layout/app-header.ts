@@ -33,7 +33,8 @@ import { Icon } from '../../shared/ui/icon';
     <header class="header">
       <p class="header__greeting">
         Hi {{ firstName() }}, welcome!
-        @if (inbox.status() !== 'loading' || inbox.items().length) {
+        <!-- Hidden while loading or after a failed load: "0 open tasks" would be wrong. -->
+        @if (inbox.status() === 'success' || inbox.items().length) {
           <span
             >You have {{ inbox.openCount() }} open
             {{ inbox.openCount() === 1 ? 'task' : 'tasks' }}.</span
