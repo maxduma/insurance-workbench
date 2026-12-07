@@ -23,6 +23,10 @@
   --color-primary: #3b82f6;
   --color-primary-hover: #2f6fe0;
   --color-primary-deep: #1e40af;
+  // Text-safe variants: the mockup's #3B82F6 / red are below 4.5:1 as text on the dark
+  // surfaces, so text uses lighter shades. Fills keep the mockup colours.
+  --color-primary-text: #60a5fa;
+  --color-danger-text: #f87171;
   --color-success: #3bb979;
   --color-warning: #fdd261;
   --color-danger: #b93b3b;

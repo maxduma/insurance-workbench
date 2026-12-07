@@ -45,7 +45,7 @@
 .btn--outline {
   background: transparent;
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   min-height: 28px;
   padding: 0 var(--space-8);
 
@@ -189,7 +189,7 @@ textarea.field__control {
 
 .field__error {
   font-size: var(--font-size-xs);
-  color: #f87171;
+  color: var(--color-danger-text);
 }
 
 .form-error {

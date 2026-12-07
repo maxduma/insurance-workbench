@@ -18,7 +18,7 @@ import { winnabilityLevel } from '../utils/scores';
       padding: 2px 10px;
       border: 1px solid var(--color-primary);
       border-radius: var(--radius-pill);
-      color: var(--color-primary);
+      color: var(--color-primary-text);
       font-size: var(--font-size-sm);
       white-space: nowrap;
     }

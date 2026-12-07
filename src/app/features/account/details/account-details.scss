@@ -83,11 +83,11 @@
   cursor: pointer;
 
   &:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   &.is-selected {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 }
 
