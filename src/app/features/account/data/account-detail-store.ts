@@ -74,6 +74,8 @@ export class AccountDetailStore {
   readonly messagesStatus = computed(() => this.messagesState().status);
   readonly messagesError = computed(() => this.messagesState().error ?? null);
   readonly messages = linkedSignal<Message[]>(() => this.messagesState().data ?? []);
+  /** Ids of messages with a reply in flight (kept visible by the Communication filters). */
+  readonly sendingReplyIds = signal<ReadonlySet<number>>(new Set());
 
   // ---- Derived state ----------------------------------------------------------
   readonly policyTotals = computed(() => policyTotals(this.policies()));
@@ -174,12 +176,20 @@ export class AccountDetailStore {
   reply(message: Message, body: string): Observable<void> {
     const previousStatus = message.status;
     this.patchMessage(message.id, { status: 'responded' });
+    this.sendingReplyIds.update((ids) => new Set(ids).add(message.id));
     return this.insightsApi.reply(message.id, body).pipe(
       map(() => undefined),
       catchError((error: unknown) => {
         this.patchMessage(message.id, { status: previousStatus });
         return throwError(() => error);
       }),
+      finalize(() =>
+        this.sendingReplyIds.update((ids) => {
+          const next = new Set(ids);
+          next.delete(message.id);
+          return next;
+        }),
+      ),
     );
   }
 

@@ -8,7 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ToastService } from '../../../core/notifications/toast-service';
 import { Message } from '../../../core/models/account-insights';
 import { Badge } from '../../../shared/ui/badge';
@@ -46,7 +46,9 @@ export const REPLY_MAX_LENGTH = 2000;
         </p>
       }
 
-      @if (message().status !== 'responded') {
+      <!-- Stays visible while a reply is in flight, even though the badge already
+           shows "Responded" optimistically, so "Sending…" and failures are visible. -->
+      @if (message().status !== 'responded' || replying()) {
         @if (!replying()) {
           <button
             type="button"
@@ -59,6 +61,7 @@ export const REPLY_MAX_LENGTH = 2000;
         } @else {
           <form
             class="reply"
+            [formGroup]="replyForm"
             (ngSubmit)="send()"
             [attr.aria-label]="'Reply to ' + message().subject"
           >
@@ -68,7 +71,7 @@ export const REPLY_MAX_LENGTH = 2000;
                 #replyInput
                 class="field__control"
                 [id]="'reply-' + message().id"
-                [formControl]="body"
+                formControlName="body"
                 [attr.aria-invalid]="showError()"
                 [attr.aria-describedby]="'reply-hint-' + message().id"
               ></textarea>
@@ -127,14 +130,18 @@ export class MessageCard {
   protected readonly sending = signal(false);
   protected readonly submitted = signal(false);
   protected readonly submitError = signal<string | null>(null);
-  protected readonly body = new FormControl('', {
-    nonNullable: true,
-    validators: [
-      Validators.required,
-      Validators.minLength(REPLY_MIN_LENGTH),
-      Validators.maxLength(REPLY_MAX_LENGTH),
-    ],
+  /** A FormGroup is what makes `(ngSubmit)` fire and prevents the native page submit. */
+  protected readonly replyForm = new FormGroup({
+    body: new FormControl('', {
+      nonNullable: true,
+      validators: [
+        Validators.required,
+        Validators.minLength(REPLY_MIN_LENGTH),
+        Validators.maxLength(REPLY_MAX_LENGTH),
+      ],
+    }),
   });
+  protected readonly body = this.replyForm.controls.body;
 
   protected showError(): boolean {
     return this.body.invalid && (this.body.touched || this.submitted());
@@ -158,10 +165,13 @@ export class MessageCard {
       this.replyInput()?.nativeElement.focus();
       return;
     }
+    const text = this.body.value.trim();
     this.sending.set(true);
     this.submitError.set(null);
     this.body.disable();
-    this.store.reply(this.message(), this.body.value.trim()).subscribe({
+    // Deliberately not bound to this card's lifetime: cancelling the request would
+    // skip the store's rollback. The HTTP call completes on its own.
+    this.store.reply(this.message(), text).subscribe({
       next: () => {
         this.toasts.success(`Reply sent to ${this.message().from}.`);
         this.sending.set(false);
