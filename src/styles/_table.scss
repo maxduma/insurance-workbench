@@ -1,0 +1,106 @@
+// Data table look shared by Work Queue, My Accounts and Policies tables.
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-md);
+
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-surface-header);
+    color: var(--color-text-soft);
+    font-size: var(--font-size-xs);
+    font-weight: 400;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: var(--space-3) var(--space-3);
+
+    &:first-child {
+      padding-left: var(--space-6);
+    }
+  }
+
+  td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-surface-header);
+    vertical-align: middle;
+    background: var(--color-surface-muted);
+
+    &:first-child {
+      padding-left: var(--space-6);
+    }
+  }
+
+  tbody tr {
+    transition: background-color var(--transition-fast);
+
+    &.is-interactive {
+      cursor: pointer;
+    }
+
+    &.is-interactive:hover td,
+    &.is-active td {
+      background: var(--color-surface-raised);
+    }
+
+    &.is-active td:first-child {
+      box-shadow: inset 3px 0 0 var(--color-primary);
+    }
+
+    &.is-pending td {
+      opacity: 0.55;
+    }
+
+    &:focus-visible {
+      box-shadow: none;
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  .group-row td {
+    background: var(--color-bg-deep);
+    color: var(--color-text-soft);
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cell-title {
+    display: block;
+    color: var(--color-text);
+  }
+
+  .cell-sub {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.1;
+  }
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
