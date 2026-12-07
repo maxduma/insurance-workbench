@@ -133,6 +133,8 @@ export class PolicyFormDialog {
     this.form.disable({ emitEvent: false });
 
     // The table is updated immediately (optimistic); the dialog waits for confirmation.
+    // Closing is disabled while saving, and the subscription is deliberately not bound to
+    // the dialog's lifetime: cancelling the request would skip the store's rollback.
     this.store.savePolicy(draft, this.editing ?? undefined).subscribe({
       next: (saved) => {
         this.toasts.success(`Policy ${saved.policyNo} ${this.editing ? 'updated' : 'added'}.`);

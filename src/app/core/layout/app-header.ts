@@ -13,6 +13,7 @@ import { ReferenceDataApi } from '../data/reference-data-api';
 import { Role, ROLES, Session } from '../auth/session';
 import { TaskInbox } from '../tasks/task-inbox';
 import { Avatar } from '../../shared/ui/avatar';
+import { initialsOf } from '../../shared/utils/format';
 import { Icon } from '../../shared/ui/icon';
 
 @Component({
@@ -33,7 +34,8 @@ import { Icon } from '../../shared/ui/icon';
     <header class="header">
       <p class="header__greeting">
         Hi {{ firstName() }}, welcome!
-        @if (inbox.status() !== 'loading' || inbox.items().length) {
+        <!-- Hidden while loading or after a failed load: "0 open tasks" would be wrong. -->
+        @if (inbox.status() === 'success' || inbox.items().length) {
           <span
             >You have {{ inbox.openCount() }} open
             {{ inbox.openCount() === 1 ? 'task' : 'tasks' }}.</span
@@ -59,7 +61,9 @@ import { Icon } from '../../shared/ui/icon';
         type="button"
         class="header__avatar"
         [cdkMenuTriggerFor]="userMenu"
-        [attr.aria-label]="'Account menu for ' + fullName() + ', role ' + session.role()"
+        [attr.aria-label]="
+          initials() + ', account menu for ' + fullName() + ', role ' + session.role()
+        "
       >
         <app-avatar [name]="fullName()" [size]="48" />
       </button>
@@ -110,6 +114,8 @@ export class AppHeader {
   protected readonly roles = ROLES;
   protected query = '';
   protected readonly firstName = computed(() => this.user()?.firstName ?? 'there');
+  /** Visible avatar text; it starts the button's accessible name (WCAG 2.5.3 label in name). */
+  protected readonly initials = computed(() => initialsOf(this.fullName()));
   protected readonly fullName = computed(() => {
     const user = this.user();
     return user ? `${user.firstName} ${user.lastName}` : 'User';

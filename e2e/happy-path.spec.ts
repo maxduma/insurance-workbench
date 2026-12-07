@@ -21,7 +21,7 @@ test('underwriter finds an account, keeps filters on reload and adds a policy', 
 
   // Account page is prefetched by the resolver.
   await row.click();
-  await expect(page).toHaveURL(/\/accounts\/103$/);
+  await expect(page).toHaveURL(/\/accounts\/104$/);
   await expect(
     page.getByRole('heading', { level: 1, name: 'Maritime Logistics Corp' }),
   ).toBeVisible();
@@ -53,10 +53,28 @@ test('underwriter finds an account, keeps filters on reload and adds a policy', 
 
 test('viewer role is kept out of account details by the guard', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('iw.role', 'viewer'));
-  await page.goto('/accounts/103');
-  await expect(page).toHaveURL(/\/forbidden\?from=%2Faccounts%2F103$/);
+  await page.goto('/accounts/104');
+  await expect(page).toHaveURL(/\/forbidden\?from=%2Faccounts%2F104$/);
   await page.getByRole('button', { name: 'Switch to underwriter' }).click();
   await expect(
     page.getByRole('heading', { level: 1, name: 'Maritime Logistics Corp' }),
   ).toBeVisible();
+});
+
+test('underwriter replies to a broker message without leaving the page', async ({ page }) => {
+  await page.goto('/accounts/104');
+  const card = page.locator('app-message-card').filter({ hasText: 'Policy Renewal' });
+  await card.getByRole('button', { name: 'Reply' }).click();
+  await page.evaluate(() => ((window as unknown as { marker: string }).marker = 'same-page'));
+
+  await card.getByLabel('Your reply').fill('Thanks Michael, renewal options will follow today.');
+  await card.getByRole('button', { name: 'Send reply' }).click();
+
+  await expect(page.getByText('Reply sent to Michael Roberts.')).toBeVisible();
+  await expect(card.getByText('Responded')).toBeVisible();
+  await expect(card.getByLabel('Your reply')).toHaveCount(0);
+  // A native form submit would have reloaded the page and dropped the marker.
+  expect(await page.evaluate(() => (window as unknown as { marker?: string }).marker)).toBe(
+    'same-page',
+  );
 });

@@ -1,49 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { StateMessage } from '../../../shared/ui/state-message';
+import { DETAIL_SECTIONS } from './account-details.config';
 import { WinnabilityPanel } from './winnability-panel';
-
-interface DetailSection {
-  id: string;
-  label: string;
-  count: number;
-  items: { id: string; label: string }[];
-}
-
-const SECTIONS: DetailSection[] = [
-  {
-    id: 'decision',
-    label: 'Decision support',
-    count: 4,
-    items: [
-      { id: 'winnability', label: 'Winnability' },
-      { id: 'exposure', label: 'Exposure Review & Suggested Coverage' },
-      { id: 'strategy', label: 'Portfolio Strategy Alignment' },
-      { id: 'brokers', label: 'Broker Analytics' },
-    ],
-  },
-  {
-    id: 'risk',
-    label: 'Risk assessment',
-    count: 6,
-    items: [
-      { id: 'risk-profile', label: 'Risk Profile' },
-      { id: 'loss-history', label: 'Loss History' },
-      { id: 'cat-exposure', label: 'CAT Exposure' },
-      { id: 'inspections', label: 'Inspections' },
-      { id: 'claims', label: 'Open Claims' },
-      { id: 'controls', label: 'Risk Controls' },
-    ],
-  },
-  {
-    id: 'documents',
-    label: 'Documents and compliance',
-    count: 2,
-    items: [
-      { id: 'documents', label: 'Documents' },
-      { id: 'kyc', label: 'KYC & Sanctions' },
-    ],
-  },
-];
 
 @Component({
   selector: 'app-account-details',
@@ -65,8 +23,8 @@ const SECTIONS: DetailSection[] = [
                 (click)="toggle(section.id)"
               >
                 <span>{{ section.label }}</span>
-                <span class="group__count" [attr.aria-label]="section.count + ' items'">{{
-                  section.count
+                <span class="group__count" [attr.aria-label]="section.items.length + ' items'">{{
+                  section.items.length
                 }}</span>
               </button>
               @if (expanded().has(section.id)) {
@@ -103,12 +61,14 @@ const SECTIONS: DetailSection[] = [
   `,
 })
 export class AccountDetails {
-  protected readonly sections = SECTIONS;
+  protected readonly sections = DETAIL_SECTIONS;
   protected readonly selected = signal('winnability');
   protected readonly expanded = signal<ReadonlySet<string>>(new Set(['decision']));
 
   protected selectedLabel(): string {
-    return SECTIONS.flatMap((s) => s.items).find((i) => i.id === this.selected())?.label ?? '';
+    return (
+      DETAIL_SECTIONS.flatMap((s) => s.items).find((i) => i.id === this.selected())?.label ?? ''
+    );
   }
 
   /** Called by the page for "See all factors" / "View trend" links. */

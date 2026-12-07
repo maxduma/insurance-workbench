@@ -116,8 +116,10 @@ export class WorkQueue {
   }
 
   protected complete(item: WorkItem): void {
+    // Not bound to this component's lifetime on purpose: cancelling the request would
+    // skip the store's rollback. The HTTP call completes on its own.
     this.inbox.complete(item.id).subscribe({
-      next: () => this.toasts.success(`“${item.type}” for ${item.client} marked as completed.`),
+      next: () => this.toasts.success(`“${item.type}” for ${item.account} marked as completed.`),
       // The error interceptor already shows a toast; the store rolled the change back.
       error: () => undefined,
     });

@@ -62,7 +62,7 @@
                   </span>
                 </td>
                 <td>
-                  <span class="cell-title">{{ item.client }}</span>
+                  <span class="cell-title">{{ item.account }}</span>
                   <span class="cell-sub">{{ item.line }}</span>
                 </td>
                 <td>{{ item.type }}</td>
@@ -76,7 +76,7 @@
                   <button
                     type="button"
                     class="icon-btn"
-                    [attr.aria-label]="'Actions for ' + item.type + ', ' + item.client"
+                    [attr.aria-label]="'Actions for ' + item.type + ', ' + item.account"
                     [cdkMenuTriggerFor]="itemMenu"
                     [cdkMenuTriggerData]="{ $implicit: item }"
                   >

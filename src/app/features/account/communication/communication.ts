@@ -186,13 +186,13 @@ export class Communication {
   protected readonly filtered = computed(() => {
     const term = this.term();
     const status = this.status();
-    return this.store
-      .messages()
-      .filter(
-        (m) =>
-          (status === 'all' || m.status === status) &&
-          (!term || `${m.subject} ${m.from} ${m.body}`.toLowerCase().includes(term)),
-      );
+    const sending = this.store.sendingReplyIds();
+    return this.store.messages().filter(
+      (m) =>
+        // A message whose reply is in flight stays put, so its draft and errors stay visible.
+        (status === 'all' || m.status === status || sending.has(m.id)) &&
+        (!term || `${m.subject} ${m.from} ${m.body}`.toLowerCase().includes(term)),
+    );
   });
 
   protected readonly groups = computed(() => {

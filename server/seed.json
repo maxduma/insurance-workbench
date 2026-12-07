@@ -8,20 +8,20 @@
   "accounts": [
     {
       "id": 101,
-      "name": "NAMEX Tech Solutions",
-      "type": "Large Enterprise",
-      "segment": "Large Enterprise",
-      "line": "D&O Liability",
-      "broker": "Willis Towers",
-      "renewalDate": "2025-04-16",
-      "premium": 2300000,
-      "ratedPremium": 2800000,
-      "lossRatio": 32,
-      "appetite": "HIGH",
+      "name": "Acme GmbH",
+      "type": "Manufacturing",
+      "segment": "Mid-Market",
+      "line": "Property",
+      "broker": "Gallagher",
+      "renewalDate": "2025-09-01",
+      "premium": 12500,
+      "ratedPremium": 13800,
+      "lossRatio": 41,
+      "appetite": "MEDIUM",
       "status": "Active",
-      "triage": 180,
-      "winnability": 86,
-      "owner": "Arthur Reed",
+      "triage": 140,
+      "winnability": 63,
+      "owner": "Jane Doe",
       "accountNo": "75968",
       "address": {
         "street": "425 Harbor Boulevard, Suite 300",
@@ -50,19 +50,19 @@
     },
     {
       "id": 102,
-      "name": "Alliance Healthcare Systems",
-      "type": "Mid-Market",
-      "segment": "Mid-Market",
-      "line": "Medical Malpractice",
-      "broker": "Aon Risk",
-      "renewalDate": "2025-06-30",
-      "premium": 1700000,
-      "ratedPremium": 1900000,
-      "lossRatio": 38,
-      "appetite": "MEDIUM",
-      "status": "Under review",
-      "triage": 165,
-      "winnability": 72,
+      "name": "NAMEX Tech Solutions",
+      "type": "Large Enterprise",
+      "segment": "Large Enterprise",
+      "line": "D&O Liability",
+      "broker": "Willis Towers",
+      "renewalDate": "2025-04-16",
+      "premium": 2300000,
+      "ratedPremium": 2800000,
+      "lossRatio": 32,
+      "appetite": "HIGH",
+      "status": "Active",
+      "triage": 180,
+      "winnability": 86,
       "owner": "Arthur Reed",
       "accountNo": "89541",
       "address": {
@@ -92,6 +92,48 @@
     },
     {
       "id": 103,
+      "name": "Alliance Healthcare Systems",
+      "type": "Mid-Market",
+      "segment": "Mid-Market",
+      "line": "Medical Malpractice",
+      "broker": "Aon Risk",
+      "renewalDate": "2025-06-30",
+      "premium": 1700000,
+      "ratedPremium": 1900000,
+      "lossRatio": 38,
+      "appetite": "MEDIUM",
+      "status": "Under review",
+      "triage": 165,
+      "winnability": 72,
+      "owner": "Arthur Reed",
+      "accountNo": "59326",
+      "address": {
+        "street": "500 Congress Avenue",
+        "city": "Austin, TX 78701"
+      },
+      "underwriter": "Annalise Willis",
+      "stage": 3,
+      "compliance": [
+        {
+          "label": "KYC verification",
+          "done": true
+        },
+        {
+          "label": "Required Documentation",
+          "done": true
+        },
+        {
+          "label": "Regulatory approval",
+          "done": true
+        },
+        {
+          "label": "Financial Verification",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": 104,
       "name": "Maritime Logistics Corp",
       "type": "Shipping/Logistics",
       "segment": "Mid-Market",
@@ -133,7 +175,7 @@
       ]
     },
     {
-      "id": 104,
+      "id": 105,
       "name": "GreenField Energy Ltd",
       "type": "Energy Sector",
       "segment": "Large Enterprise",
@@ -148,48 +190,6 @@
       "triage": 158,
       "winnability": 54,
       "owner": "Arthur Reed",
-      "accountNo": "59326",
-      "address": {
-        "street": "500 Congress Avenue",
-        "city": "Austin, TX 78701"
-      },
-      "underwriter": "Annalise Willis",
-      "stage": 3,
-      "compliance": [
-        {
-          "label": "KYC verification",
-          "done": true
-        },
-        {
-          "label": "Required Documentation",
-          "done": true
-        },
-        {
-          "label": "Regulatory approval",
-          "done": true
-        },
-        {
-          "label": "Financial Verification",
-          "done": false
-        }
-      ]
-    },
-    {
-      "id": 105,
-      "name": "Acme GmbH",
-      "type": "Manufacturing",
-      "segment": "Mid-Market",
-      "line": "Property",
-      "broker": "Gallagher",
-      "renewalDate": "2025-09-01",
-      "premium": 12500,
-      "ratedPremium": 13800,
-      "lossRatio": 41,
-      "appetite": "MEDIUM",
-      "status": "Active",
-      "triage": 140,
-      "winnability": 63,
-      "owner": "Jane Doe",
       "accountNo": "82516",
       "address": {
         "street": "9 Seaport Lane",
@@ -1102,7 +1102,7 @@
   "policies": [
     {
       "id": 5001,
-      "accountId": 105,
+      "accountId": 101,
       "policyNo": "PL-2025-0001",
       "lob": "Property",
       "status": "Active",
@@ -1117,7 +1117,7 @@
     },
     {
       "id": 5002,
-      "accountId": 103,
+      "accountId": 104,
       "policyNo": "MC-2026-0001",
       "lob": "Marine Cargo",
       "status": "Active",
@@ -1132,7 +1132,7 @@
     },
     {
       "id": 5003,
-      "accountId": 103,
+      "accountId": 104,
       "policyNo": "GL-2026-0002",
       "lob": "General Liability",
       "status": "Active",
@@ -1147,7 +1147,7 @@
     },
     {
       "id": 5004,
-      "accountId": 103,
+      "accountId": 104,
       "policyNo": "WC-2026-0003",
       "lob": "Workers Comp",
       "status": "Pending",
@@ -1162,7 +1162,7 @@
     },
     {
       "id": 5005,
-      "accountId": 103,
+      "accountId": 104,
       "policyNo": "UM-2026-0004",
       "lob": "Umbrella",
       "status": "Active",
@@ -1177,7 +1177,7 @@
     },
     {
       "id": 5006,
-      "accountId": 101,
+      "accountId": 102,
       "policyNo": "DO-2025-0005",
       "lob": "D&O Liability",
       "status": "Active",
@@ -1192,7 +1192,7 @@
     },
     {
       "id": 5007,
-      "accountId": 101,
+      "accountId": 102,
       "policyNo": "GL-2025-0006",
       "lob": "General Liability",
       "status": "Active",
@@ -1207,7 +1207,7 @@
     },
     {
       "id": 5008,
-      "accountId": 101,
+      "accountId": 102,
       "policyNo": "WC-2025-0007",
       "lob": "Workers Comp",
       "status": "Active",
@@ -1222,7 +1222,7 @@
     },
     {
       "id": 5009,
-      "accountId": 102,
+      "accountId": 103,
       "policyNo": "MM-2025-0008",
       "lob": "Medical Malpractice",
       "status": "Active",
@@ -1237,7 +1237,7 @@
     },
     {
       "id": 5010,
-      "accountId": 102,
+      "accountId": 103,
       "policyNo": "WC-2025-0009",
       "lob": "Workers Comp",
       "status": "Pending",
@@ -1252,7 +1252,7 @@
     },
     {
       "id": 5011,
-      "accountId": 104,
+      "accountId": 105,
       "policyNo": "EL-2025-0010",
       "lob": "Environmental Liability",
       "status": "Active",
@@ -1267,7 +1267,7 @@
     },
     {
       "id": 5012,
-      "accountId": 104,
+      "accountId": 105,
       "policyNo": "CY-2025-0011",
       "lob": "Cyber Liability",
       "status": "Active",
@@ -1282,7 +1282,7 @@
     },
     {
       "id": 5013,
-      "accountId": 104,
+      "accountId": 105,
       "policyNo": "GL-2025-0012",
       "lob": "General Liability",
       "status": "Active",
@@ -2289,315 +2289,338 @@
   "workQueue": [
     {
       "id": 1,
-      "originator": "Sam Masters",
-      "client": "NAMEX Tech Solutions",
-      "line": "Cyber Liability",
-      "type": "Underwriter Referral",
-      "status": "New",
-      "created": "2025-04-16",
-      "queue": "assigned",
-      "accountId": 101,
-      "priority": "High"
-    },
-    {
-      "id": 2,
-      "originator": "Annalise Willis",
-      "client": "Maritime Logistics Corp",
-      "line": "Marine Cargo",
-      "type": "Underwriter Referral",
-      "status": "New",
-      "created": "2025-04-20",
-      "queue": "assigned",
-      "accountId": 103,
-      "priority": "High"
-    },
-    {
-      "id": 3,
-      "originator": "Patrick Devenport",
-      "client": "GreenField Energy Ltd",
-      "line": "Environmental",
-      "type": "Loss Control Request",
-      "status": "New",
-      "created": "2025-04-16",
-      "queue": "assigned",
-      "accountId": 104,
-      "priority": "Normal"
-    },
-    {
-      "id": 4,
-      "originator": "Ana Killian",
-      "client": "NorthStar Financial Group",
-      "line": "D&O Liability",
-      "type": "Underwriter Referral",
-      "status": "Pending Review",
-      "created": "2025-04-22",
-      "queue": "assigned",
-      "accountId": 106,
-      "priority": "Normal"
-    },
-    {
-      "id": 5,
-      "originator": "Ana Killian",
-      "client": "Alliance Healthcare Systems",
-      "line": "Medical Malpractice",
-      "type": "Email",
-      "status": "Completed",
-      "created": "2025-04-28",
-      "queue": "assigned",
-      "accountId": 102,
-      "priority": "Normal"
-    },
-    {
-      "id": 6,
-      "originator": "Me",
-      "client": "QuantumTech Industries",
-      "line": "Product Liability",
-      "type": "Email",
-      "status": "Completed",
-      "created": "2025-04-20",
-      "queue": "assigned",
-      "accountId": 107,
-      "priority": "Normal"
-    },
-    {
-      "id": 7,
-      "originator": "Kate Johnson",
-      "client": "Harborview Hotels Group",
-      "line": "Property",
-      "type": "Renewal Review",
-      "status": "New",
-      "created": "2025-04-23",
-      "queue": "assigned",
-      "accountId": 108,
-      "priority": "Normal"
-    },
-    {
-      "id": 8,
-      "originator": "Sam Masters",
-      "client": "Vertex Data Centers",
-      "line": "Cyber Liability",
       "type": "Submission Review",
-      "status": "New",
-      "created": "2025-04-24",
-      "queue": "assigned",
-      "accountId": 116,
-      "priority": "Normal"
-    },
-    {
-      "id": 9,
-      "originator": "Me",
-      "client": "Pinnacle Construction Co",
-      "line": "General Liability",
-      "type": "Quote Request",
-      "status": "Pending Review",
-      "created": "2025-04-25",
-      "queue": "assigned",
-      "accountId": 109,
-      "priority": "Normal"
-    },
-    {
-      "id": 10,
-      "originator": "Annalise Willis",
-      "client": "Coastal Marine Services",
-      "line": "Marine Cargo",
-      "type": "Endorsement",
-      "status": "New",
-      "created": "2025-04-26",
-      "queue": "assigned",
-      "accountId": 114,
-      "priority": "Normal"
-    },
-    {
-      "id": 11,
-      "originator": "Patrick Devenport",
-      "client": "Atlas Mining Corp",
-      "line": "Environmental",
-      "type": "Loss Control Request",
-      "status": "New",
-      "created": "2025-04-27",
-      "queue": "assigned",
-      "accountId": 120,
-      "priority": "Normal"
-    },
-    {
-      "id": 12,
+      "account": "Acme GmbH",
       "originator": "Ana Killian",
-      "client": "Acme GmbH",
       "line": "Property",
-      "type": "Submission Review",
       "status": "New",
       "created": "2025-04-29",
       "queue": "assigned",
-      "accountId": 105,
-      "priority": "Normal"
+      "priority": "High",
+      "due": "2025-09-10",
+      "accountId": 101
+    },
+    {
+      "id": 2,
+      "type": "Underwriter Referral",
+      "account": "NAMEX Tech Solutions",
+      "originator": "Sam Masters",
+      "line": "Cyber Liability",
+      "status": "New",
+      "created": "2025-04-16",
+      "queue": "assigned",
+      "priority": "High",
+      "due": "2025-04-30",
+      "accountId": 102
+    },
+    {
+      "id": 3,
+      "type": "Underwriter Referral",
+      "account": "Maritime Logistics Corp",
+      "originator": "Annalise Willis",
+      "line": "Marine Cargo",
+      "status": "New",
+      "created": "2025-04-20",
+      "queue": "assigned",
+      "priority": "High",
+      "due": "2025-05-04",
+      "accountId": 104
+    },
+    {
+      "id": 4,
+      "type": "Loss Control Request",
+      "account": "GreenField Energy Ltd",
+      "originator": "Patrick Devenport",
+      "line": "Environmental",
+      "status": "New",
+      "created": "2025-04-16",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-04-30",
+      "accountId": 105
+    },
+    {
+      "id": 5,
+      "type": "Underwriter Referral",
+      "account": "NorthStar Financial Group",
+      "originator": "Ana Killian",
+      "line": "D&O Liability",
+      "status": "Pending Review",
+      "created": "2025-04-22",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-05-06",
+      "accountId": 106
+    },
+    {
+      "id": 6,
+      "type": "Email",
+      "account": "Alliance Healthcare Systems",
+      "originator": "Ana Killian",
+      "line": "Medical Malpractice",
+      "status": "Completed",
+      "created": "2025-04-28",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-05-12",
+      "accountId": 103
+    },
+    {
+      "id": 7,
+      "type": "Email",
+      "account": "QuantumTech Industries",
+      "originator": "Me",
+      "line": "Product Liability",
+      "status": "Completed",
+      "created": "2025-04-20",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-05-04",
+      "accountId": 107
+    },
+    {
+      "id": 8,
+      "type": "Renewal Review",
+      "account": "Harborview Hotels Group",
+      "originator": "Kate Johnson",
+      "line": "Property",
+      "status": "New",
+      "created": "2025-04-23",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-05-07",
+      "accountId": 108
+    },
+    {
+      "id": 9,
+      "type": "Submission Review",
+      "account": "Vertex Data Centers",
+      "originator": "Sam Masters",
+      "line": "Cyber Liability",
+      "status": "New",
+      "created": "2025-04-24",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-05-08",
+      "accountId": 116
+    },
+    {
+      "id": 10,
+      "type": "Quote Request",
+      "account": "Pinnacle Construction Co",
+      "originator": "Me",
+      "line": "General Liability",
+      "status": "Pending Review",
+      "created": "2025-04-25",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-05-09",
+      "accountId": 109
+    },
+    {
+      "id": 11,
+      "type": "Endorsement",
+      "account": "Coastal Marine Services",
+      "originator": "Annalise Willis",
+      "line": "Marine Cargo",
+      "status": "New",
+      "created": "2025-04-26",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-05-10",
+      "accountId": 114
+    },
+    {
+      "id": 12,
+      "type": "Loss Control Request",
+      "account": "Atlas Mining Corp",
+      "originator": "Patrick Devenport",
+      "line": "Environmental",
+      "status": "New",
+      "created": "2025-04-27",
+      "queue": "assigned",
+      "priority": "Normal",
+      "due": "2025-05-11",
+      "accountId": 120
     },
     {
       "id": 13,
-      "originator": "Kate Johnson",
-      "client": "Redwood Pharma AG",
-      "line": "Product Liability",
       "type": "Underwriter Referral",
+      "account": "Redwood Pharma AG",
+      "originator": "Kate Johnson",
+      "line": "Product Liability",
       "status": "Pending Review",
       "created": "2025-04-14",
       "queue": "pending",
-      "accountId": 113,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-04-28",
+      "accountId": 113
     },
     {
       "id": 14,
-      "originator": "Sam Masters",
-      "client": "Orion Aerospace Ltd",
-      "line": "Aviation Liability",
       "type": "Quote Review",
+      "account": "Orion Aerospace Ltd",
+      "originator": "Sam Masters",
+      "line": "Aviation Liability",
       "status": "Pending Review",
       "created": "2025-04-15",
       "queue": "pending",
-      "accountId": 112,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-04-29",
+      "accountId": 112
     },
     {
       "id": 15,
-      "originator": "Annalise Willis",
-      "client": "Silverline Retail Corp",
-      "line": "Property",
       "type": "Renewal Review",
+      "account": "Silverline Retail Corp",
+      "originator": "Annalise Willis",
+      "line": "Property",
       "status": "Pending Review",
       "created": "2025-04-17",
       "queue": "pending",
-      "accountId": 115,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-05-01",
+      "accountId": 115
     },
     {
       "id": 16,
-      "originator": "Me",
-      "client": "Lumen Media Holdings",
-      "line": "Professional Liability",
       "type": "Quote Review",
+      "account": "Lumen Media Holdings",
+      "originator": "Me",
+      "line": "Professional Liability",
       "status": "Pending Review",
       "created": "2025-04-18",
       "queue": "pending",
-      "accountId": 119,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-05-02",
+      "accountId": 119
     },
     {
       "id": 17,
-      "originator": "Patrick Devenport",
-      "client": "Evergreen Agritech",
-      "line": "Environmental",
       "type": "Loss Control Request",
+      "account": "Evergreen Agritech",
+      "originator": "Patrick Devenport",
+      "line": "Environmental",
       "status": "Pending Review",
       "created": "2025-04-19",
       "queue": "pending",
-      "accountId": 117,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-05-03",
+      "accountId": 117
     },
     {
       "id": 18,
-      "originator": "Ana Killian",
-      "client": "Nova Biotech Labs",
-      "line": "Cyber Liability",
       "type": "Submission Review",
+      "account": "Nova Biotech Labs",
+      "originator": "Ana Killian",
+      "line": "Cyber Liability",
       "status": "Pending Review",
       "created": "2025-04-21",
       "queue": "pending",
-      "accountId": 122,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-05-05",
+      "accountId": 122
     },
     {
       "id": 19,
-      "originator": "Kate Johnson",
-      "client": "Granite Real Estate Trust",
-      "line": "Property",
       "type": "Endorsement",
+      "account": "Granite Real Estate Trust",
+      "originator": "Kate Johnson",
+      "line": "Property",
       "status": "Pending Review",
       "created": "2025-04-22",
       "queue": "pending",
-      "accountId": 123,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-05-06",
+      "accountId": 123
     },
     {
       "id": 20,
-      "originator": "Sam Masters",
-      "client": "Sterling Auto Parts",
-      "line": "Product Liability",
       "type": "Quote Review",
+      "account": "Sterling Auto Parts",
+      "originator": "Sam Masters",
+      "line": "Product Liability",
       "status": "Pending Review",
       "created": "2025-04-23",
       "queue": "pending",
-      "accountId": 124,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-05-07",
+      "accountId": 124
     },
     {
       "id": 21,
-      "originator": "Annalise Willis",
-      "client": "Polaris Shipping AS",
-      "line": "Marine Cargo",
       "type": "Underwriter Referral",
+      "account": "Polaris Shipping AS",
+      "originator": "Annalise Willis",
+      "line": "Marine Cargo",
       "status": "New",
       "created": "2025-04-24",
       "queue": "referral",
-      "accountId": 125,
-      "priority": "High"
+      "priority": "High",
+      "due": "2025-05-08",
+      "accountId": 125
     },
     {
       "id": 22,
-      "originator": "Kate Johnson",
-      "client": "BlueRiver Foods Inc",
-      "line": "Product Liability",
       "type": "Underwriter Referral",
+      "account": "BlueRiver Foods Inc",
+      "originator": "Kate Johnson",
+      "line": "Product Liability",
       "status": "New",
       "created": "2025-04-25",
       "queue": "referral",
-      "accountId": 110,
-      "priority": "High"
+      "priority": "High",
+      "due": "2025-05-09",
+      "accountId": 110
     },
     {
       "id": 23,
-      "originator": "Ana Killian",
-      "client": "Crescent Hospitality",
-      "line": "General Liability",
       "type": "Underwriter Referral",
+      "account": "Crescent Hospitality",
+      "originator": "Ana Killian",
+      "line": "General Liability",
       "status": "Pending Review",
       "created": "2025-04-26",
       "queue": "referral",
-      "accountId": 121,
-      "priority": "Normal"
+      "priority": "Normal",
+      "due": "2025-05-10",
+      "accountId": 121
     }
   ],
   "news": [
     {
       "id": 1,
-      "title": "Rate hardening in Cyber market - +15% YoY",
-      "source": "Insurance Journal",
-      "publishedAt": "2025-04-29T09:00:00Z",
-      "impact": "negative"
+      "title": "Reinsurance rates trend up",
+      "source": "MarketWatch",
+      "publishedAt": "2025-08-31T10:00:00Z",
+      "impact": "warning"
     },
     {
       "id": 2,
-      "title": "New capacity entering Marine market",
-      "source": "Lloyd’s List",
-      "publishedAt": "2025-04-28T14:30:00Z",
-      "impact": "warning"
+      "title": "Rate hardening in Cyber market - +15% YoY",
+      "source": "Insurance Journal",
+      "publishedAt": "2025-09-04T09:00:00Z",
+      "impact": "negative"
     },
     {
       "id": 3,
-      "title": "Environmental regulatory changes in CA",
-      "source": "Reuters",
-      "publishedAt": "2025-04-27T08:15:00Z",
-      "impact": "info"
+      "title": "New capacity entering Marine market",
+      "source": "Lloyd’s List",
+      "publishedAt": "2025-09-03T14:30:00Z",
+      "impact": "warning"
     },
     {
       "id": 4,
-      "title": "Reinsurance rates trend up",
-      "source": "MarketWatch",
-      "publishedAt": "2025-04-20T10:00:00Z",
-      "impact": "warning"
+      "title": "Environmental regulatory changes in CA",
+      "source": "Reuters",
+      "publishedAt": "2025-09-02T08:15:00Z",
+      "impact": "info"
     },
     {
       "id": 5,
       "title": "D&O pricing stabilises after two soft years",
       "source": "Artemis",
-      "publishedAt": "2025-04-12T11:00:00Z",
+      "publishedAt": "2025-08-20T11:00:00Z",
       "impact": "info"
     }
   ],
@@ -2705,37 +2728,37 @@
     {
       "id": 3,
       "accountId": 103,
-      "title": "Marine Survey Required",
-      "detail": "Scheduled for 06/12/2025",
-      "action": "Review details link"
-    },
-    {
-      "id": 4,
-      "accountId": 103,
-      "title": "Loss Control Complete",
-      "detail": "Last inspection: 02/15/2025",
-      "action": "View report"
-    },
-    {
-      "id": 5,
-      "accountId": 103,
-      "title": "Claims Review Required",
-      "detail": "3 open claims // $245,000 TTL",
-      "action": "View claims"
-    },
-    {
-      "id": 6,
-      "accountId": 104,
       "title": "Claims Review Required",
       "detail": "1 open claims",
       "action": "View claims"
     },
     {
-      "id": 7,
-      "accountId": 104,
+      "id": 4,
+      "accountId": 103,
       "title": "Inspection Overdue",
       "detail": "Due 03/31/2025",
       "action": "Schedule inspection"
+    },
+    {
+      "id": 5,
+      "accountId": 104,
+      "title": "Marine Survey Required",
+      "detail": "Scheduled for 06/12/2025",
+      "action": "Review details link"
+    },
+    {
+      "id": 6,
+      "accountId": 104,
+      "title": "Loss Control Complete",
+      "detail": "Last inspection: 02/15/2025",
+      "action": "View report"
+    },
+    {
+      "id": 7,
+      "accountId": 104,
+      "title": "Claims Review Required",
+      "detail": "3 open claims // $245,000 TTL",
+      "action": "View claims"
     },
     {
       "id": 8,
@@ -2748,7 +2771,7 @@
       "id": 9,
       "accountId": 105,
       "title": "Broker Meeting Scheduled",
-      "detail": "With Gallagher on 05/02/2025",
+      "detail": "With Aon Risk on 05/02/2025",
       "action": "Open agenda"
     },
     {
@@ -2917,27 +2940,27 @@
     {
       "id": 101,
       "accountId": 101,
-      "score": 86,
+      "score": 63,
       "history": [
         {
           "label": "Jan",
-          "score": 84
+          "score": 61
         },
         {
           "label": "Feb",
-          "score": 88
+          "score": 65
         },
         {
           "label": "Mar",
-          "score": 87
+          "score": 64
         },
         {
           "label": "Apr",
-          "score": 82
+          "score": 59
         },
         {
           "label": "Now",
-          "score": 86
+          "score": 63
         }
       ],
       "marketAverage": 62,
@@ -2970,27 +2993,27 @@
     {
       "id": 102,
       "accountId": 102,
-      "score": 72,
+      "score": 86,
       "history": [
         {
           "label": "Jan",
-          "score": 57
-        },
-        {
-          "label": "Feb",
           "score": 71
         },
         {
+          "label": "Feb",
+          "score": 85
+        },
+        {
           "label": "Mar",
-          "score": 70
+          "score": 84
         },
         {
           "label": "Apr",
-          "score": 68
+          "score": 82
         },
         {
           "label": "Now",
-          "score": 72
+          "score": 86
         }
       ],
       "marketAverage": 57,
@@ -3023,6 +3046,59 @@
     {
       "id": 103,
       "accountId": 103,
+      "score": 72,
+      "history": [
+        {
+          "label": "Jan",
+          "score": 71
+        },
+        {
+          "label": "Feb",
+          "score": 71
+        },
+        {
+          "label": "Mar",
+          "score": 64
+        },
+        {
+          "label": "Apr",
+          "score": 70
+        },
+        {
+          "label": "Now",
+          "score": 72
+        }
+      ],
+      "marketAverage": 72,
+      "topCompetitor": 86,
+      "increasing": [
+        {
+          "label": "Brokers relationship",
+          "impact": 18
+        },
+        {
+          "label": "Loss history",
+          "impact": 19
+        },
+        {
+          "label": "Industry growth",
+          "impact": 6
+        }
+      ],
+      "decreasing": [
+        {
+          "label": "Premium pricing",
+          "impact": -10
+        },
+        {
+          "label": "Market competition",
+          "impact": -10
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "accountId": 104,
       "score": 82,
       "history": [
         {
@@ -3086,82 +3162,29 @@
       ]
     },
     {
-      "id": 104,
-      "accountId": 104,
+      "id": 105,
+      "accountId": 105,
       "score": 54,
       "history": [
         {
           "label": "Jan",
-          "score": 53
+          "score": 43
         },
         {
           "label": "Feb",
-          "score": 53
+          "score": 51
         },
         {
           "label": "Mar",
-          "score": 46
+          "score": 54
         },
         {
           "label": "Apr",
-          "score": 52
+          "score": 50
         },
         {
           "label": "Now",
           "score": 54
-        }
-      ],
-      "marketAverage": 72,
-      "topCompetitor": 86,
-      "increasing": [
-        {
-          "label": "Brokers relationship",
-          "impact": 18
-        },
-        {
-          "label": "Loss history",
-          "impact": 19
-        },
-        {
-          "label": "Industry growth",
-          "impact": 6
-        }
-      ],
-      "decreasing": [
-        {
-          "label": "Premium pricing",
-          "impact": -10
-        },
-        {
-          "label": "Market competition",
-          "impact": -10
-        }
-      ]
-    },
-    {
-      "id": 105,
-      "accountId": 105,
-      "score": 63,
-      "history": [
-        {
-          "label": "Jan",
-          "score": 52
-        },
-        {
-          "label": "Feb",
-          "score": 60
-        },
-        {
-          "label": "Mar",
-          "score": 63
-        },
-        {
-          "label": "Apr",
-          "score": 59
-        },
-        {
-          "label": "Now",
-          "score": 63
         }
       ],
       "marketAverage": 64,
@@ -4310,42 +4333,42 @@
       "id": 1,
       "accountId": 101,
       "title": "Bundle a multi-line renewal offer",
-      "description": "Accounts in Large Enterprise with 2+ lines renew 18% more often. Consider presenting a package with Willis Towers.",
+      "description": "Accounts in Manufacturing with 2+ lines renew 18% more often. Consider presenting a package with Gallagher.",
       "applied": false
     },
     {
       "id": 2,
       "accountId": 102,
       "title": "Bundle a multi-line renewal offer",
-      "description": "Accounts in Mid-Market with 2+ lines renew 18% more often. Consider presenting a package with Aon Risk.",
+      "description": "Accounts in Large Enterprise with 2+ lines renew 18% more often. Consider presenting a package with Willis Towers.",
       "applied": false
     },
     {
       "id": 3,
       "accountId": 103,
+      "title": "Bundle a multi-line renewal offer",
+      "description": "Accounts in Mid-Market with 2+ lines renew 18% more often. Consider presenting a package with Aon Risk.",
+      "applied": false
+    },
+    {
+      "id": 4,
+      "accountId": 104,
       "title": "Offer 5% premium discount in exchange for 3-year commitment",
       "description": "Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.",
       "applied": false
     },
     {
-      "id": 4,
-      "accountId": 103,
-      "title": "Propose risk control services for cargo handling procedures",
-      "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
-      "applied": false
-    },
-    {
       "id": 5,
       "accountId": 104,
-      "title": "Bundle a multi-line renewal offer",
-      "description": "Accounts in Energy Sector with 2+ lines renew 18% more often. Consider presenting a package with Aon Risk.",
+      "title": "Propose risk control services for cargo handling procedures",
+      "description": "Can potentially reduce loss ratio by 15-20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.",
       "applied": false
     },
     {
       "id": 6,
       "accountId": 105,
       "title": "Bundle a multi-line renewal offer",
-      "description": "Accounts in Manufacturing with 2+ lines renew 18% more often. Consider presenting a package with Gallagher.",
+      "description": "Accounts in Energy Sector with 2+ lines renew 18% more often. Consider presenting a package with Aon Risk.",
       "applied": false
     },
     {
@@ -4500,41 +4523,41 @@
     {
       "id": 101,
       "accountId": 101,
-      "premiumPrevYear": 1965000,
-      "premiumCurrentYear": 2300000,
-      "premiumTarget": 2760000,
+      "premiumPrevYear": 11000,
+      "premiumCurrentYear": 12500,
+      "premiumTarget": 15000,
       "lossRatioTarget": 45
     },
     {
       "id": 102,
       "accountId": 102,
-      "premiumPrevYear": 1625000,
-      "premiumCurrentYear": 1700000,
-      "premiumTarget": 2040000,
+      "premiumPrevYear": 2199000,
+      "premiumCurrentYear": 2300000,
+      "premiumTarget": 2760000,
       "lossRatioTarget": 45
     },
     {
       "id": 103,
       "accountId": 103,
+      "premiumPrevYear": 1676000,
+      "premiumCurrentYear": 1700000,
+      "premiumTarget": 2040000,
+      "lossRatioTarget": 45
+    },
+    {
+      "id": 104,
+      "accountId": 104,
       "premiumPrevYear": 109430000,
       "premiumCurrentYear": 123000000,
       "premiumTarget": 150000000,
       "lossRatioTarget": 42
     },
     {
-      "id": 104,
-      "accountId": 104,
-      "premiumPrevYear": 1183000,
-      "premiumCurrentYear": 1200000,
-      "premiumTarget": 1440000,
-      "lossRatioTarget": 45
-    },
-    {
       "id": 105,
       "accountId": 105,
-      "premiumPrevYear": 11000,
-      "premiumCurrentYear": 12500,
-      "premiumTarget": 15000,
+      "premiumPrevYear": 1047000,
+      "premiumCurrentYear": 1200000,
+      "premiumTarget": 1440000,
       "lossRatioTarget": 45
     },
     {
@@ -4710,56 +4733,66 @@
     {
       "id": 1,
       "accountId": 101,
-      "subject": "Renewal questions - D&O Liability",
+      "subject": "Renewal questions - Property",
       "from": "Michael Roberts",
       "sentAt": "2025-02-03T10:00:00Z",
       "status": "new",
       "attachments": 0,
-      "body": "Hello Arthur, following up on NAMEX Tech Solutions. Please find the latest details attached and let us know how you would like to proceed."
+      "body": "Hello Arthur, following up on Acme GmbH. Please find the latest details attached and let us know how you would like to proceed."
     },
     {
       "id": 2,
       "accountId": 101,
-      "subject": "Updated loss runs for NAMEX Tech Solutions",
+      "subject": "Updated loss runs for Acme GmbH",
       "from": "Olivia Grant",
       "sentAt": "2025-02-02T10:00:00Z",
       "status": "new",
       "attachments": 1,
-      "body": "Hello Arthur, following up on NAMEX Tech Solutions. Please find the latest details attached and let us know how you would like to proceed."
+      "body": "Hello Arthur, following up on Acme GmbH. Please find the latest details attached and let us know how you would like to proceed."
     },
     {
       "id": 3,
       "accountId": 102,
-      "subject": "Renewal questions - Medical Malpractice",
+      "subject": "Renewal questions - D&O Liability",
       "from": "Michael Roberts",
       "sentAt": "2025-02-15T10:00:00Z",
       "status": "responded",
       "attachments": 4,
-      "body": "Hello Arthur, following up on Alliance Healthcare Systems. Please find the latest details attached and let us know how you would like to proceed."
+      "body": "Hello Arthur, following up on NAMEX Tech Solutions. Please find the latest details attached and let us know how you would like to proceed."
     },
     {
       "id": 4,
       "accountId": 102,
-      "subject": "Updated loss runs for Alliance Healthcare Systems",
+      "subject": "Updated loss runs for NAMEX Tech Solutions",
       "from": "Isabel Kreller",
       "sentAt": "2025-02-09T10:00:00Z",
       "status": "read",
       "attachments": 0,
-      "body": "Hello Arthur, following up on Alliance Healthcare Systems. Please find the latest details attached and let us know how you would like to proceed."
+      "body": "Hello Arthur, following up on NAMEX Tech Solutions. Please find the latest details attached and let us know how you would like to proceed."
     },
     {
       "id": 5,
       "accountId": 102,
-      "subject": "Quote follow-up - Alliance Healthcare Systems",
+      "subject": "Quote follow-up - NAMEX Tech Solutions",
       "from": "Sarah Chen",
       "sentAt": "2025-04-14T10:00:00Z",
       "status": "read",
       "attachments": 1,
-      "body": "Hello Arthur, following up on Alliance Healthcare Systems. Please find the latest details attached and let us know how you would like to proceed."
+      "body": "Hello Arthur, following up on NAMEX Tech Solutions. Please find the latest details attached and let us know how you would like to proceed."
     },
     {
       "id": 6,
       "accountId": 103,
+      "subject": "Renewal questions - Medical Malpractice",
+      "from": "Isabel Kreller",
+      "sentAt": "2025-03-26T10:00:00Z",
+      "status": "read",
+      "attachments": 2,
+      "body": "Hello Arthur, following up on Alliance Healthcare Systems. Please find the latest details attached and let us know how you would like to proceed."
+    },
+    {
+      "id": 7,
+      "accountId": 104,
       "subject": "Policy Renewal - Auto Insurance 5/15/25",
       "from": "Michael Roberts",
       "sentAt": "2025-04-05T10:12:00Z",
@@ -4768,8 +4801,8 @@
       "body": "Hello Arthur, I'm reaching out regarding the upcoming auto policy renewal for Real Estate Group, LLC. The current policy expires on 6/30/2024. Would you like to review coverage options before proceeding with the renewal? I've attached the current policy details and premium breakdown for your reference."
     },
     {
-      "id": 7,
-      "accountId": 103,
+      "id": 8,
+      "accountId": 104,
       "subject": "New Quote Request - Workers Comp Insurance",
       "from": "Sarah Chen",
       "sentAt": "2025-04-05T08:40:00Z",
@@ -4778,8 +4811,8 @@
       "body": "Hi Arthur, Real Estate Group has expressed interest in adding workers compensation coverage to their insurance portfolio. I've completed the initial risk assessment based on the payroll data they shared last week."
     },
     {
-      "id": 8,
-      "accountId": 103,
+      "id": 9,
+      "accountId": 104,
       "subject": "Fwd: New Submission - BPM Real Estate - EFF 4/1/24",
       "from": "Joshua Dunmire",
       "sentAt": "2025-03-25T15:00:00Z",
@@ -4788,8 +4821,8 @@
       "body": "Arthur, attached please find our submission for the above mentioned applicant. We have included the loss runs for the last five years."
     },
     {
-      "id": 9,
-      "accountId": 103,
+      "id": 10,
+      "accountId": 104,
       "subject": "New Business: BPM Real Estate Group, LLC",
       "from": "Isabel Kreller",
       "sentAt": "2025-02-28T09:30:00Z",
@@ -4798,24 +4831,14 @@
       "body": "Hello Arthur, I am pleased to present you with a submission on this client's upcoming renewal. Please let me know if you need anything else."
     },
     {
-      "id": 10,
-      "accountId": 104,
-      "subject": "Renewal questions - Environmental Liability",
-      "from": "Isabel Kreller",
-      "sentAt": "2025-03-26T10:00:00Z",
-      "status": "read",
-      "attachments": 2,
-      "body": "Hello Arthur, following up on GreenField Energy Ltd. Please find the latest details attached and let us know how you would like to proceed."
-    },
-    {
       "id": 11,
       "accountId": 105,
-      "subject": "Renewal questions - Property",
+      "subject": "Renewal questions - Environmental Liability",
       "from": "Michael Roberts",
       "sentAt": "2025-02-06T10:00:00Z",
       "status": "read",
       "attachments": 2,
-      "body": "Hello Arthur, following up on Acme GmbH. Please find the latest details attached and let us know how you would like to proceed."
+      "body": "Hello Arthur, following up on GreenField Energy Ltd. Please find the latest details attached and let us know how you would like to proceed."
     },
     {
       "id": 12,

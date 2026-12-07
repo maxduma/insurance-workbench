@@ -1,10 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   Injector,
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { CurrencyPipe, DatePipe } from '@angular/common';
@@ -17,7 +19,7 @@ import {
   CdkMenuItemRadio,
   CdkMenuTrigger,
 } from '@angular/cdk/menu';
-import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 import { ToastService } from '../../../core/notifications/toast-service';
 import { POLICY_STATUSES, Policy, PolicyStatus } from '../../../core/models/policy';
 import { Badge } from '../../../shared/ui/badge';
@@ -129,7 +131,13 @@ export class PoliciesTable {
     return rows;
   });
 
-  openForm(policy?: Policy): void {
+  private readonly addButton = viewChild<ElementRef<HTMLButtonElement>>('addButton');
+
+  /**
+   * @param trigger the row's menu button. The menu item that opened the dialog is gone
+   * by the time it closes, so focus is returned to the row instead.
+   */
+  openForm(policy?: Policy, trigger?: HTMLElement): void {
     this.dialog.open<Policy, PolicyFormData>(PolicyFormDialog, {
       data: { policy },
       injector: this.injector,
@@ -137,11 +145,11 @@ export class PoliciesTable {
       panelClass: 'app-dialog-panel',
       backdropClass: 'app-dialog-backdrop',
       autoFocus: '#policy-no',
-      restoreFocus: true,
+      restoreFocus: trigger ?? true,
     });
   }
 
-  protected confirmDelete(policy: Policy): void {
+  protected confirmDelete(policy: Policy, trigger?: HTMLElement): void {
     this.dialog
       .open<boolean, ConfirmDialogData>(ConfirmDialog, {
         data: {
@@ -154,13 +162,21 @@ export class PoliciesTable {
         panelClass: 'app-dialog-panel',
         backdropClass: 'app-dialog-backdrop',
         role: 'alertdialog',
+        // Focus is placed manually: the row (and its menu button) disappears on delete.
+        restoreFocus: false,
       })
-      .closed.pipe(filter(Boolean))
-      .subscribe(() => {
+      .closed.subscribe((confirmed) => {
+        if (!confirmed) {
+          trigger?.focus();
+          return;
+        }
+        // Not bound to this component's lifetime on purpose: cancelling the request
+        // would skip the store's rollback. The HTTP call completes on its own.
         this.store.deletePolicy(policy).subscribe({
           next: () => this.toasts.success(`Policy ${policy.policyNo} deleted.`),
           error: () => undefined, // rolled back by the store; toast from the interceptor
         });
+        this.addButton()?.nativeElement.focus();
       });
   }
 }

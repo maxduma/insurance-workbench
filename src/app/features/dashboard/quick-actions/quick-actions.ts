@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ToastService } from '../../../core/notifications/toast-service';
+import { QUICK_ACTIONS } from './quick-actions.config';
 
 @Component({
   selector: 'app-quick-actions',
@@ -30,12 +31,7 @@ import { ToastService } from '../../../core/notifications/toast-service';
 })
 export class QuickActions {
   private readonly toasts = inject(ToastService);
-  protected readonly actions = [
-    'New Submission',
-    'Quote Builder',
-    'Risk Models',
-    'Documents Upload',
-  ];
+  protected readonly actions = QUICK_ACTIONS;
 
   protected run(action: string): void {
     this.toasts.info(`“${action}” is outside the scope of this demo.`);

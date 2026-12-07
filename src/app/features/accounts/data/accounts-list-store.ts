@@ -1,8 +1,19 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subject, combineLatest, map, startWith, switchMap } from 'rxjs';
+import {
+  Observable,
+  Subject,
+  catchError,
+  combineLatest,
+  filter,
+  map,
+  of,
+  startWith,
+  switchMap,
+} from 'rxjs';
 import { AccountsApi } from '../../../core/data/accounts-api';
+import { ReferenceDataApi } from '../../../core/data/reference-data-api';
 import { Account, AccountStatus, Appetite, Page } from '../../../core/models/account';
 import {
   LOADING,
@@ -20,6 +31,9 @@ import {
   toAccountsHttpParams,
 } from './accounts-query';
 
+/** `mine` = the current user's book (dashboard), `all` = every account (/accounts). */
+export type AccountsScope = 'mine' | 'all';
+
 export type AccountRow =
   | { kind: 'group'; key: string; label: string; count: number }
   | { kind: 'account'; key: string; account: Account };
@@ -35,15 +49,39 @@ export class AccountsListStore {
   private readonly api = inject(AccountsApi);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly referenceData = inject(ReferenceDataApi);
   private readonly reload$ = new Subject<void>();
+
+  /** Set by the owning table; nothing is requested until it is known. Not URL-synced. */
+  readonly scope = signal<AccountsScope | null>(null);
 
   readonly query = signal<AccountsQuery>(parseAccountsQuery(this.route.snapshot.queryParamMap), {
     equal: accountsQueryEqual,
   });
 
+  /** Owner filter: the signed-in user's name for `mine`, none for `all`. */
+  private readonly owner$: Observable<string | null> = toObservable(this.scope).pipe(
+    filter((scope): scope is AccountsScope => scope !== null),
+    switchMap((scope) =>
+      scope === 'all'
+        ? of(null)
+        : this.referenceData.currentUser$.pipe(
+            map((user) => `${user.firstName} ${user.lastName}`),
+            // Without a user the API is down anyway; the list request then shows the error state.
+            catchError(() => of(null)),
+          ),
+    ),
+  );
+
   private readonly state = toSignal(
-    combineLatest([toObservable(this.query), this.reload$.pipe(startWith(undefined))]).pipe(
-      switchMap(([query]) => this.api.list(toAccountsHttpParams(query)).pipe(toLoadState())),
+    combineLatest([
+      toObservable(this.query),
+      this.owner$,
+      this.reload$.pipe(startWith(undefined)),
+    ]).pipe(
+      switchMap(([query, owner]) =>
+        this.api.list(toAccountsHttpParams(query, owner)).pipe(toLoadState()),
+      ),
       keepPreviousData(),
     ),
     { initialValue: LOADING as LoadState<Page<Account>> },

@@ -36,7 +36,7 @@ import { StatusDot } from '../../../shared/ui/status-dot';
 import { WinnabilityMeter } from '../../../shared/ui/winnability-meter';
 import { lossRatioTone } from '../../../shared/utils/scores';
 import { Tone } from '../../../shared/utils/tone';
-import { AccountsListStore } from '../data/accounts-list-store';
+import { AccountsListStore, AccountsScope } from '../data/accounts-list-store';
 import {
   ACCOUNT_GROUP_FIELDS,
   AccountGroupField,
@@ -109,6 +109,7 @@ let nextId = 0;
 })
 export class AccountsTable {
   readonly heading = input('My accounts');
+  readonly scope = input<AccountsScope>('all');
 
   protected readonly store = inject(AccountsListStore);
   private readonly router = inject(Router);
@@ -146,6 +147,8 @@ export class AccountsTable {
   private readonly rowElements = viewChildren<ElementRef<HTMLTableRowElement>>('accountRow');
 
   constructor() {
+    effect(() => this.store.scope.set(this.scope()));
+
     // Debounced search → store (the store's switchMap cancels stale requests).
     this.search.valueChanges
       .pipe(

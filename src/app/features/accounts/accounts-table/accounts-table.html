@@ -336,7 +336,7 @@
                     <button
                       type="button"
                       class="icon-btn"
-                      tabindex="-1"
+                      [attr.tabindex]="index === activeIndex() ? 0 : -1"
                       [attr.aria-label]="'Actions for ' + account.name"
                       [cdkMenuTriggerFor]="rowMenu"
                       [cdkMenuTriggerData]="{ $implicit: account }"

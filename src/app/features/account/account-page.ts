@@ -33,6 +33,9 @@ import { AccountStatus } from './status/account-status';
   styles: `
     .page {
       display: grid;
+      /* minmax(0, …) stops wide content (the policies table) from stretching the
+         column past the viewport; wide tables scroll inside their own container. */
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-10);
     }
   `,

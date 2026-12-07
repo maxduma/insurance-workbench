@@ -106,9 +106,13 @@ export function serializeAccountsQuery(query: AccountsQuery): Params {
   };
 }
 
-/** Maps the UI query onto json-server's filter/sort/pagination params. */
-export function toAccountsHttpParams(query: AccountsQuery): HttpParams {
+/**
+ * Maps the UI query onto json-server's filter/sort/pagination params.
+ * @param owner limits the list to one owner's book (the dashboard's "My accounts").
+ */
+export function toAccountsHttpParams(query: AccountsQuery, owner?: string | null): HttpParams {
   let params = new HttpParams().set('_page', query.page).set('_limit', query.size);
+  if (owner) params = params.set('owner', owner);
   if (query.q) params = params.set('q', query.q);
   for (const status of query.status) params = params.append('status', status);
   for (const appetite of query.appetite) params = params.append('appetite', appetite);
