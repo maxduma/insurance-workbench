@@ -140,7 +140,6 @@
                         #kebab
                         type="button"
                         class="icon-btn"
-                        [disabled]="saving"
                         [attr.aria-label]="'Actions for ' + policy.lob + ' ' + policy.policyNo"
                         [cdkMenuTriggerFor]="rowMenu"
                         [cdkMenuTriggerData]="{ $implicit: policy, trigger: kebab }"
@@ -208,7 +207,7 @@
       type="button"
       class="menu__item"
       cdkMenuItem
-      [cdkMenuItemDisabled]="!store.canEdit()"
+      [cdkMenuItemDisabled]="!store.canEdit() || store.savingPolicyIds().has(policy.id)"
       (cdkMenuItemTriggered)="openForm(policy, trigger)"
     >
       <app-icon name="edit" [size]="16" /> Edit policy
@@ -217,7 +216,7 @@
       type="button"
       class="menu__item menu__item--danger"
       cdkMenuItem
-      [cdkMenuItemDisabled]="!store.canEdit()"
+      [cdkMenuItemDisabled]="!store.canEdit() || store.savingPolicyIds().has(policy.id)"
       (cdkMenuItemTriggered)="confirmDelete(policy, trigger)"
     >
       <app-icon name="trash" [size]="16" /> Delete policy
