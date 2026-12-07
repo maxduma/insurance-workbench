@@ -1,0 +1,117 @@
+:host {
+  display: block;
+}
+
+.accounts {
+  padding: var(--space-6) var(--space-6) var(--space-8);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.toolbar__search {
+  width: min(250px, 100%);
+}
+
+.toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.btn--new {
+  min-width: 100px;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 11px;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.summary__chip {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-header);
+  color: var(--color-text-soft);
+}
+
+.table-wrap {
+  max-height: 640px;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--transition-fast);
+
+  &.is-reloading {
+    opacity: 0.6;
+  }
+}
+
+.data-table {
+  min-width: 1400px;
+
+  .premium {
+    color: var(--color-primary);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+  }
+
+  .actions {
+    text-align: right;
+    padding-right: var(--space-4);
+  }
+
+  .group-row th {
+    position: static;
+    padding: var(--space-2) var(--space-6);
+    background: var(--color-bg-deep);
+    font-size: var(--font-size-sm);
+  }
+}
+
+.pager {
+  margin-top: var(--space-4);
+}
+
+.filter-panel {
+  width: 240px;
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-primary);
+  }
+}
+
+.filter-panel__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-2);
+}

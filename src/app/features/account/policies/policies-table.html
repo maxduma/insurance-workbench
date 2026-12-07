@@ -1,0 +1,175 @@
+<section aria-labelledby="policies-title">
+  <h2 id="policies-title" class="section-title">Policies</h2>
+  <div class="card">
+    <div class="toolbar">
+      <label class="visually-hidden" for="policy-search">Search policies</label>
+      <input id="policy-search" class="input input--sm" type="search" placeholder="Search" [formControl]="search" />
+      <button type="button" class="btn btn--outline" [cdkMenuTriggerFor]="filterMenu">
+        Filter
+        @if (statusFilter() !== 'all') {
+          <span class="visually-hidden">, status {{ statusFilter() }}</span>
+        }
+      </button>
+      <button type="button" class="btn btn--outline" [cdkMenuTriggerFor]="groupMenu">Group</button>
+      <button type="button" class="btn btn--primary btn--sm toolbar__add" [disabled]="!store.canEdit()" (click)="openForm()">
+        <app-icon name="plus" [size]="16" /> Add policy
+      </button>
+    </div>
+
+    <div class="table-wrap scroll-x">
+      @if (store.policiesStatus() === 'error') {
+        <app-state-message kind="error" [message]="store.policiesError() ?? ''" [retryable]="true" (retry)="store.refresh()" />
+      } @else {
+        <table class="data-table" aria-labelledby="policies-title" [attr.aria-busy]="store.policiesStatus() === 'loading'">
+          <thead>
+            <tr>
+              <th scope="col">Line</th>
+              <th scope="col">Eff. date</th>
+              <th scope="col">Exp. date</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">Expiring tech</th>
+              <th scope="col" class="num">Expiring premium</th>
+              <th scope="col" class="num">Renewal to tech</th>
+              <th scope="col" class="num">Renewal tech</th>
+              <th scope="col" class="num">Renewal premium</th>
+              <th scope="col" class="num">Rate change</th>
+              <th scope="col">Loss ratio</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (store.policiesStatus() === 'loading' && !store.policies().length) {
+              @for (i of [1, 2, 3]; track i) {
+                <tr>
+                  <td colspan="12"><app-skeleton height="40px" /></td>
+                </tr>
+              }
+            } @else {
+              @for (row of rows(); track row.key) {
+                @if (row.kind === 'group') {
+                  <tr class="group-row">
+                    <th scope="rowgroup" colspan="12">{{ row.label }}</th>
+                  </tr>
+                } @else {
+                  @let policy = row.policy;
+                  @let saving = store.savingPolicyIds().has(policy.id);
+                  @let change = rateChange(policy);
+                  <tr [class.is-pending]="saving" [attr.aria-busy]="saving">
+                    <td>
+                      <span class="line">
+                        <span class="line__icon" [style.background]="lineStyle(policy.lob).color" aria-hidden="true">
+                          <app-icon [name]="lineStyle(policy.lob).icon" [size]="14" [strokeWidth]="2" />
+                        </span>
+                        <span>
+                          <span class="cell-title">{{ policy.lob }}</span>
+                          <span class="cell-sub">{{ policy.policyNo }}{{ saving ? ' · saving…' : '' }}</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td>{{ policy.effective ? (policy.effective | date: 'M/d/yyyy') : 'Pending' }}</td>
+                    <td>{{ policy.expiration ? (policy.expiration | date: 'M/d/yyyy') : 'Pending' }}</td>
+                    <td><app-status-dot [tone]="statusTone[policy.status]">{{ policy.status }}</app-status-dot></td>
+                    <td class="num">{{ policy.expiringTech | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                    <td class="num">{{ policy.expiringPremium | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                    <td class="num">{{ policy.renewalToTech | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                    <td class="num">{{ policy.renewalTech | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                    <td class="num strong">{{ policy.premium | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                    <td class="num" [class.is-alert]="change !== null && change > rateAlert">{{ change === null ? 'N/A' : change + '%' }}</td>
+                    <td>
+                      @if (policy.lossRatio === null) {
+                        <span class="na">N/A</span>
+                      } @else {
+                        <app-badge [tone]="lossRatioTone(policy.lossRatio)">{{ policy.lossRatio }}%</app-badge>
+                      }
+                    </td>
+                    <td class="actions">
+                      <button
+                        type="button"
+                        class="icon-btn"
+                        [disabled]="saving"
+                        [attr.aria-label]="'Actions for ' + policy.lob + ' ' + policy.policyNo"
+                        [cdkMenuTriggerFor]="rowMenu"
+                        [cdkMenuTriggerData]="{ $implicit: policy }"
+                      >
+                        <app-icon name="more" [size]="24" />
+                      </button>
+                    </td>
+                  </tr>
+                }
+              } @empty {
+                <tr>
+                  <td colspan="12">
+                    <app-state-message [message]="store.policies().length ? 'No policies match your filters.' : 'This account has no policies yet.'" />
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+          @if (totals().count) {
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="4" class="total-label">TOTAL ({{ totals().count }})</th>
+                <td class="num">{{ totals().expiringTech | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                <td class="num">{{ totals().expiringPremium | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                <td class="num">{{ totals().renewalToTech | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                <td class="num">{{ totals().renewalTech | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                <td class="num">{{ totals().premium | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                <td class="num">{{ totals().rateChange === null ? 'N/A' : totals().rateChange + '%' }}</td>
+                <td>
+                  @if (totals().lossRatio !== null) {
+                    <app-badge [tone]="lossRatioTone(totals().lossRatio)">{{ totals().lossRatio }}%</app-badge>
+                  }
+                </td>
+                <td></td>
+              </tr>
+            </tfoot>
+          }
+        </table>
+      }
+    </div>
+  </div>
+</section>
+
+<ng-template #rowMenu let-policy>
+  <div class="menu" cdkMenu>
+    <button type="button" class="menu__item" cdkMenuItem [cdkMenuItemDisabled]="!store.canEdit()" (cdkMenuItemTriggered)="openForm(policy)">
+      <app-icon name="edit" [size]="16" /> Edit policy
+    </button>
+    <button type="button" class="menu__item menu__item--danger" cdkMenuItem [cdkMenuItemDisabled]="!store.canEdit()" (cdkMenuItemTriggered)="confirmDelete(policy)">
+      <app-icon name="trash" [size]="16" /> Delete policy
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #filterMenu>
+  <div class="menu" cdkMenu>
+    <p class="menu__label">Status</p>
+    <div cdkMenuGroup>
+      <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="statusFilter() === 'all'" (cdkMenuItemTriggered)="statusFilter.set('all')">
+        <span class="menu__check" aria-hidden="true">{{ statusFilter() === 'all' ? '✓' : '' }}</span> All policies
+      </button>
+      @for (status of statuses; track status) {
+        <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="statusFilter() === status" (cdkMenuItemTriggered)="statusFilter.set(status)">
+          <span class="menu__check" aria-hidden="true">{{ statusFilter() === status ? '✓' : '' }}</span> {{ status }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #groupMenu>
+  <div class="menu" cdkMenu>
+    <p class="menu__label">Group by</p>
+    <div cdkMenuGroup>
+      <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="group() === 'none'" (cdkMenuItemTriggered)="group.set('none')">
+        <span class="menu__check" aria-hidden="true">{{ group() === 'none' ? '✓' : '' }}</span> No grouping
+      </button>
+      <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="group() === 'status'" (cdkMenuItemTriggered)="group.set('status')">
+        <span class="menu__check" aria-hidden="true">{{ group() === 'status' ? '✓' : '' }}</span> Status
+      </button>
+      <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="group() === 'lob'" (cdkMenuItemTriggered)="group.set('lob')">
+        <span class="menu__check" aria-hidden="true">{{ group() === 'lob' ? '✓' : '' }}</span> Line of business
+      </button>
+    </div>
+  </div>
+</ng-template>

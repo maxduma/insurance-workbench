@@ -1,0 +1,64 @@
+:host {
+  position: relative;
+  display: block;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop__dark,
+.backdrop__glow {
+  position: absolute;
+  left: 50%;
+  width: 89vw;
+  height: 490px;
+  border-radius: 50%;
+  transform: translateX(-45%);
+  filter: blur(80px);
+}
+
+.backdrop__dark {
+  top: 520px;
+  background: #07090d;
+}
+
+.backdrop__glow {
+  bottom: -120px;
+  background: rgb(90 137 215 / 20%);
+}
+
+.shell__body {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-10);
+}
+
+.shell__main {
+  margin-top: var(--space-6);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -48px;
+  z-index: 3000;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+
+  &:focus {
+    top: var(--space-4);
+  }
+}

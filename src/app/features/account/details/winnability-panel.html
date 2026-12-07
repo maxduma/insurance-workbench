@@ -1,0 +1,124 @@
+<h3 class="panel-title" id="winnability-title">Winnability</h3>
+
+@switch (store.winnability().status) {
+  @case ('loading') {
+    <div class="row">
+      @for (i of [1, 2, 3]; track i) {
+        <app-skeleton height="150px" radius="20px" />
+      }
+    </div>
+  }
+  @case ('error') {
+    <app-state-message kind="error" [message]="store.winnability().error ?? ''" [retryable]="true" (retry)="store.refresh()" />
+  }
+  @default {
+    @if (store.winnability().data; as data) {
+      <div class="row">
+        <article class="tile">
+          <h4 class="tile__title">Overall Score</h4>
+          <p class="score">
+            <span class="score__value">{{ data.score }}%</span>
+            <app-winnability-meter [score]="data.score" />
+          </p>
+        </article>
+        <article class="tile">
+          <h4 class="tile__title">Historical trend</h4>
+          <app-line-chart [data]="trend()" label="Winnability" />
+        </article>
+        <article class="tile">
+          <h4 class="tile__title">Position</h4>
+          <div class="position">
+            <div class="position__bars" aria-hidden="true">
+              @for (item of position(); track item.label) {
+                <span class="position__track"><span class="position__fill" [style.width.%]="item.value"></span></span>
+              }
+            </div>
+            <ul class="position__legend">
+              @for (item of position(); track item.label) {
+                <li [class.is-strong]="item.strong">{{ item.label }}: {{ item.value }}%</li>
+              }
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="factors">
+        <article class="tile">
+          <h4 class="factors__title">
+            <app-icon name="arrow-up-circle" [size]="28" class="is-up" /> Increasing Winnability
+          </h4>
+          <ol class="factor-list">
+            @for (factor of data.increasing; track factor.label; let i = $index) {
+              <li class="factor factor--up">
+                <span class="factor__index" aria-hidden="true">{{ i + 1 }}</span>
+                <span class="factor__body">
+                  <span class="factor__label">{{ factor.label }}</span>
+                  <span class="factor__bar-row">
+                    <span class="factor__bar" [style.width.%]="barWidth(factor.impact) * 0.75"></span>
+                    <span class="factor__impact">+{{ factor.impact }}%</span>
+                  </span>
+                </span>
+              </li>
+            }
+          </ol>
+        </article>
+        <article class="tile">
+          <h4 class="factors__title">
+            <app-icon name="arrow-down-circle" [size]="28" class="is-down" /> Decreasing Winnability
+          </h4>
+          <ol class="factor-list">
+            @for (factor of data.decreasing; track factor.label; let i = $index) {
+              <li class="factor factor--down">
+                <span class="factor__index" aria-hidden="true">{{ i + 1 }}</span>
+                <span class="factor__body">
+                  <span class="factor__label">{{ factor.label }}</span>
+                  <span class="factor__bar-row">
+                    <span class="factor__bar" [style.width.%]="barWidth(factor.impact) * 0.75"></span>
+                    <span class="factor__impact">{{ factor.impact }}%</span>
+                  </span>
+                </span>
+              </li>
+            }
+          </ol>
+        </article>
+      </div>
+    } @else {
+      <app-state-message message="No winnability analysis for this account yet." />
+    }
+  }
+}
+
+<article class="tile recommendations" aria-labelledby="recommendations-title">
+  <h4 id="recommendations-title" class="recommendations__title">
+    <app-icon name="rocket" [size]="28" /> AI-Powered Recommendations
+  </h4>
+  @if (store.recommendationsStatus() === 'loading' && !store.recommendations().length) {
+    <app-skeleton height="80px" />
+  } @else {
+    <ul>
+      @for (rec of store.recommendations(); track rec.id) {
+        <li class="recommendation">
+          <div>
+            <p class="recommendation__title">{{ rec.title }}</p>
+            <p class="recommendation__text">{{ rec.description }}</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn--success"
+            [disabled]="rec.applied || !store.canEdit()"
+            [attr.aria-label]="(rec.applied ? 'Applied: ' : 'Apply: ') + rec.title"
+            (click)="store.applyRecommendation(rec)"
+          >
+            @if (rec.applied) {
+              <app-icon name="check" [size]="18" /> Applied
+            } @else {
+              Apply
+            }
+          </button>
+        </li>
+      } @empty {
+        <li class="muted">No recommendations for this account.</li>
+      }
+    </ul>
+  }
+</article>

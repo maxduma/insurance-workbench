@@ -1,0 +1,13 @@
+.misc {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: 720px;
+  padding: var(--space-10);
+}
+
+.misc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

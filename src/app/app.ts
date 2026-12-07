@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ToastOutlet } from './core/notifications/toast-outlet';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterOutlet, ToastOutlet],
+  template: `
+    <router-outlet />
+    <app-toast-outlet />
+  `,
 })
-export class App {
-  protected readonly title = signal('insurance-workbench');
-}
+export class App {}

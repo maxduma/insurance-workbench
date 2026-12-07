@@ -1,0 +1,100 @@
+<section class="card queue" aria-labelledby="work-queue-title">
+  <h2 id="work-queue-title" class="card__title">Work Queue</h2>
+
+  <div class="tabs" role="tablist" aria-label="Work queue filters">
+    @for (tab of tabs; track tab; let i = $index) {
+      <button
+        #tab
+        type="button"
+        role="tab"
+        class="chip"
+        [id]="'wq-tab-' + tab"
+        [attr.aria-selected]="activeTab() === tab"
+        [attr.aria-controls]="'wq-panel'"
+        [attr.tabindex]="activeTab() === tab ? 0 : -1"
+        (click)="select(tab)"
+        (keydown)="onTabKeydown($event, i)"
+      >
+        {{ tabLabels[tab] }} ({{ inbox.countsByQueue()[tab] }})
+      </button>
+    }
+  </div>
+
+  <div id="wq-panel" class="panel scroll-x" role="tabpanel" [attr.aria-labelledby]="'wq-tab-' + activeTab()">
+    @if (inbox.status() === 'error' && !inbox.items().length) {
+      <app-state-message kind="error" [message]="inbox.error() ?? ''" [retryable]="true" (retry)="inbox.reload()" />
+    } @else {
+      <table class="data-table" [attr.aria-busy]="inbox.status() === 'loading'">
+        <thead>
+          <tr>
+            <th scope="col">Originator</th>
+            <th scope="col">Client/Line</th>
+            <th scope="col">Type</th>
+            <th scope="col">Status</th>
+            <th scope="col">Created</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (inbox.status() === 'loading' && !inbox.items().length) {
+            @for (row of skeletonRows; track row) {
+              <tr>
+                <td colspan="6"><app-skeleton height="38px" /></td>
+              </tr>
+            }
+          } @else {
+            @for (item of items(); track item.id) {
+              <tr>
+                <td>
+                  <span class="originator">
+                    <app-avatar [name]="item.originator === 'Me' ? myName() : item.originator" />
+                    {{ item.originator }}
+                  </span>
+                </td>
+                <td>
+                  <span class="cell-title">{{ item.client }}</span>
+                  <span class="cell-sub">{{ item.line }}</span>
+                </td>
+                <td>{{ item.type }}</td>
+                <td><app-status-dot [tone]="statusTone[item.status]">{{ item.status }}</app-status-dot></td>
+                <td>{{ item.created | date: 'MM/dd/yyyy' }}</td>
+                <td class="actions">
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    [attr.aria-label]="'Actions for ' + item.type + ', ' + item.client"
+                    [cdkMenuTriggerFor]="itemMenu"
+                    [cdkMenuTriggerData]="{ $implicit: item }"
+                  >
+                    <app-icon name="more" [size]="24" />
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6"><app-state-message message="Nothing in this queue. Nice work!" /></td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</section>
+
+<ng-template #itemMenu let-item>
+  <div class="menu" cdkMenu>
+    <button type="button" class="menu__item" cdkMenuItem [cdkMenuItemDisabled]="item.accountId === null" (cdkMenuItemTriggered)="openAccount(item)">
+      <app-icon name="open" [size]="16" /> Open account
+    </button>
+    <button
+      type="button"
+      class="menu__item"
+      cdkMenuItem
+      [cdkMenuItemDisabled]="item.status === 'Completed' || !canEdit()"
+      (cdkMenuItemTriggered)="complete(item)"
+    >
+      <app-icon name="check-circle" [size]="16" /> Mark as completed
+    </button>
+  </div>
+</ng-template>

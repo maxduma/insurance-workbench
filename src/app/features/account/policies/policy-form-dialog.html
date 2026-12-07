@@ -1,0 +1,132 @@
+<form class="dialog" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="policy-dialog-title">
+  <header class="dialog__header">
+    <h2 id="policy-dialog-title">{{ editing ? 'Edit policy' : 'Add policy' }}</h2>
+    <button type="button" class="icon-btn" aria-label="Close dialog" [disabled]="saving()" (click)="close()">
+      <app-icon name="close" />
+    </button>
+  </header>
+
+  <div class="dialog__body">
+    <div class="field">
+      <label class="field__label" for="policy-no">Policy number *</label>
+      <input
+        id="policy-no"
+        class="field__control"
+        formControlName="policyNo"
+        placeholder="MC-2026-0001"
+        autocomplete="off"
+        [attr.aria-invalid]="showError('policyNo')"
+        aria-describedby="policy-no-hint"
+      />
+      <span id="policy-no-hint" class="field__hint" aria-live="polite">
+        @if (form.controls.policyNo.pending) {
+          <span class="checking"><span class="spinner" aria-hidden="true"></span> Checking availability…</span>
+        } @else if (showError('policyNo')) {
+          <span class="field__error">
+            @if (form.controls.policyNo.hasError('required')) {
+              Policy number is required.
+            } @else if (form.controls.policyNo.hasError('pattern')) {
+              Use the format XX-YYYY-NNNN, e.g. MC-2026-0001.
+            } @else if (form.controls.policyNo.hasError('policyNoTaken')) {
+              This policy number is already in use.
+            }
+          </span>
+        } @else if (form.controls.policyNo.valid && form.controls.policyNo.dirty) {
+          <span class="ok">✓ Available</span>
+        } @else {
+          Two letters, year and sequence, e.g. GL-2026-0042.
+        }
+      </span>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label class="field__label" for="policy-lob">Line of business *</label>
+        <select id="policy-lob" class="field__control" formControlName="lob" [attr.aria-invalid]="showError('lob')" aria-describedby="policy-lob-error">
+          <option value="" disabled>Select a line</option>
+          @for (line of lines; track line) {
+            <option [value]="line">{{ line }}</option>
+          }
+        </select>
+        @if (showError('lob')) {
+          <span id="policy-lob-error" class="field__error">Choose a line of business.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="policy-status">Status *</label>
+        <select id="policy-status" class="field__control" formControlName="status">
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="policy-effective">Effective date</label>
+        <input id="policy-effective" class="field__control" type="date" formControlName="effective" [attr.aria-invalid]="showDatesError()" aria-describedby="policy-dates-error" />
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="policy-expiration">Expiration date</label>
+        <input id="policy-expiration" class="field__control" type="date" formControlName="expiration" [attr.aria-invalid]="showDatesError()" aria-describedby="policy-dates-error" />
+      </div>
+    </div>
+    @if (showDatesError()) {
+      <span id="policy-dates-error" class="field__error">
+        @if (form.hasError('datesRequired')) {
+          Effective and expiration dates are required unless the policy is pending.
+        } @else if (form.hasError('dateOrder')) {
+          Expiration date must be after the effective date.
+        }
+      </span>
+    }
+
+    <fieldset class="grid money">
+      <legend class="field__label">Premiums (USD)</legend>
+      @for (field of moneyFields; track field.key) {
+        <div class="field">
+          <label class="field__label" [for]="'policy-' + field.key">{{ field.label }}{{ field.key === 'premium' ? ' *' : '' }}</label>
+          <input
+            class="field__control"
+            type="number"
+            min="0"
+            step="500"
+            inputmode="decimal"
+            [id]="'policy-' + field.key"
+            [formControlName]="field.key"
+            [attr.aria-invalid]="showError(field.key)"
+            [attr.aria-describedby]="'policy-' + field.key + '-error'"
+          />
+          @if (showError(field.key)) {
+            <span class="field__error" [id]="'policy-' + field.key + '-error'">
+              {{ field.key === 'premium' ? 'Renewal premium must be greater than 0.' : 'Enter an amount of 0 or more.' }}
+            </span>
+          }
+        </div>
+      }
+      <div class="field">
+        <label class="field__label" for="policy-loss-ratio">Loss ratio (%)</label>
+        <input id="policy-loss-ratio" class="field__control" type="number" min="0" max="200" step="0.1" formControlName="lossRatio" [attr.aria-invalid]="showError('lossRatio')" aria-describedby="policy-loss-ratio-error" />
+        @if (showError('lossRatio')) {
+          <span id="policy-loss-ratio-error" class="field__error">Loss ratio must be between 0 and 200.</span>
+        }
+      </div>
+    </fieldset>
+
+    @if (submitError()) {
+      <p class="form-error" role="alert">{{ submitError() }}</p>
+    }
+  </div>
+
+  <footer class="dialog__footer">
+    <button type="button" class="btn btn--ghost" [disabled]="saving()" (click)="close()">Cancel</button>
+    <button type="submit" class="btn btn--primary" [disabled]="saving() || form.pending">
+      @if (saving()) {
+        <span class="spinner" aria-hidden="true"></span> Saving…
+      } @else {
+        {{ editing ? 'Save changes' : 'Add policy' }}
+      }
+    </button>
+  </footer>
+</form>
