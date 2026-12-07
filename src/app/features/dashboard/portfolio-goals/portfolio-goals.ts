@@ -51,7 +51,11 @@ import { LOADING, LoadState, toLoadState } from '../../../shared/utils/load-stat
                     <app-gauge-bar [goal]="goal" />
                   }
                   @case ('progress') {
-                    <app-progress-bar [label]="goal.label" [value]="goal.value" [target]="goal.target" />
+                    <app-progress-bar
+                      [label]="goal.label"
+                      [value]="goal.value"
+                      [target]="goal.target"
+                    />
                   }
                 }
               </li>

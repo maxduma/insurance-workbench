@@ -14,12 +14,18 @@ import { Icon } from '../../../shared/ui/icon';
       <h2 id="status-title" class="section-title">Account Status</h2>
       <ol class="card stepper">
         @for (step of steps(); track step.label) {
-          <li class="step" [class.is-done]="step.done" [attr.aria-current]="step.current ? 'step' : null">
+          <li
+            class="step"
+            [class.is-done]="step.done"
+            [attr.aria-current]="step.current ? 'step' : null"
+          >
             <span class="step__icon" aria-hidden="true">
               <app-icon name="check" [size]="16" [strokeWidth]="2" />
             </span>
             <span class="step__label">{{ step.label }}</span>
-            <span class="visually-hidden">{{ step.done ? '(completed)' : step.current ? '(in progress)' : '(not started)' }}</span>
+            <span class="visually-hidden">{{
+              step.done ? '(completed)' : step.current ? '(in progress)' : '(not started)'
+            }}</span>
           </li>
         }
       </ol>
@@ -28,7 +34,9 @@ import { Icon } from '../../../shared/ui/icon';
     <section class="compliance" aria-labelledby="compliance-title">
       <div class="compliance__heading">
         <h2 id="compliance-title" class="section-title">Compliance &amp; Documentation</h2>
-        <button type="button" class="text-link" (click)="seeHistory()">See history <app-icon name="arrow-right" [size]="14" /></button>
+        <button type="button" class="text-link" (click)="seeHistory()">
+          See history <app-icon name="arrow-right" [size]="14" />
+        </button>
       </div>
       <ul class="card checklist">
         @for (item of account().compliance; track item.label) {

@@ -7,7 +7,12 @@ import userEvent from '@testing-library/user-event';
 import { WorkItem } from '../../../core/models/work-item';
 import { WorkQueue } from './work-queue';
 
-const item = (id: number, queue: WorkItem['queue'], client: string, status: WorkItem['status'] = 'New'): WorkItem => ({
+const item = (
+  id: number,
+  queue: WorkItem['queue'],
+  client: string,
+  status: WorkItem['status'] = 'New',
+): WorkItem => ({
   id,
   originator: 'Sam Masters',
   client,
@@ -35,7 +40,9 @@ async function setup() {
   });
   const backend = TestBed.inject(HttpTestingController);
   backend.expectOne((r) => r.url === '/api/workQueue').flush(ITEMS);
-  backend.match((r) => r.url === '/api/me').forEach((r) => r.flush({ id: 1, firstName: 'Arthur', lastName: 'Reed' }));
+  backend
+    .match((r) => r.url === '/api/me')
+    .forEach((r) => r.flush({ id: 1, firstName: 'Arthur', lastName: 'Reed' }));
   await view.fixture.whenStable();
   return { ...view, user: userEvent.setup(), router: TestBed.inject(Router) };
 }
@@ -43,7 +50,9 @@ async function setup() {
 describe('WorkQueue', () => {
   it('shows derived counters per tab and the assigned items by default', async () => {
     await setup();
-    expect(screen.getByRole('tab', { name: 'Assigned to me (2)' }).getAttribute('aria-selected')).toBe('true');
+    expect(
+      screen.getByRole('tab', { name: 'Assigned to me (2)' }).getAttribute('aria-selected'),
+    ).toBe('true');
     expect(screen.getByRole('tab', { name: 'Pending Review (1)' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Referrals (1)' })).toBeTruthy();
     expect(screen.getByText('NAMEX Tech Solutions')).toBeTruthy();

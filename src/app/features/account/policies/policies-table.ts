@@ -1,9 +1,22 @@
-import { ChangeDetectionStrategy, Component, Injector, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Injector,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Dialog } from '@angular/cdk/dialog';
-import { CdkMenu, CdkMenuGroup, CdkMenuItem, CdkMenuItemRadio, CdkMenuTrigger } from '@angular/cdk/menu';
+import {
+  CdkMenu,
+  CdkMenuGroup,
+  CdkMenuItem,
+  CdkMenuItemRadio,
+  CdkMenuTrigger,
+} from '@angular/cdk/menu';
 import { debounceTime, distinctUntilChanged, filter, map } from 'rxjs';
 import { ToastService } from '../../../core/notifications/toast-service';
 import { POLICY_STATUSES, Policy, PolicyStatus } from '../../../core/models/policy';
@@ -97,9 +110,13 @@ export class PoliciesTable {
   protected readonly rows = computed(() => {
     const policies = this.visible();
     const group = this.group();
-    if (group === 'none') return policies.map((policy) => ({ kind: 'policy' as const, key: `p${policy.id}`, policy }));
+    if (group === 'none')
+      return policies.map((policy) => ({ kind: 'policy' as const, key: `p${policy.id}`, policy }));
     const sorted = [...policies].sort((a, b) => String(a[group]).localeCompare(String(b[group])));
-    const rows: ({ kind: 'group'; key: string; label: string } | { kind: 'policy'; key: string; policy: Policy })[] = [];
+    const rows: (
+      | { kind: 'group'; key: string; label: string }
+      | { kind: 'policy'; key: string; policy: Policy }
+    )[] = [];
     let current: string | null = null;
     for (const policy of sorted) {
       const value = String(policy[group]);

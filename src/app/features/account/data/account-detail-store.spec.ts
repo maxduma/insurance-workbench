@@ -103,7 +103,9 @@ describe('AccountDetailStore', () => {
   });
 
   it('restores the previous version when an update fails', () => {
-    store.savePolicy({ ...draft, policyNo: existing.policyNo, premium: 1 }, existing).subscribe({ error: () => undefined });
+    store
+      .savePolicy({ ...draft, policyNo: existing.policyNo, premium: 1 }, existing)
+      .subscribe({ error: () => undefined });
     expect(store.policies()[0].premium).toBe(1);
 
     backend

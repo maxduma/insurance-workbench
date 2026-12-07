@@ -22,7 +22,9 @@ export function toLoadState<T>(): OperatorFunction<T, LoadState<T>> {
     source.pipe(
       map((data): LoadState<T> => ({ status: 'success', data })),
       startWith<LoadState<T>>(LOADING),
-      catchError((error: unknown) => of<LoadState<T>>({ status: 'error', error: errorMessage(error) })),
+      catchError((error: unknown) =>
+        of<LoadState<T>>({ status: 'error', error: errorMessage(error) }),
+      ),
     );
 }
 

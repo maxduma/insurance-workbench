@@ -1,12 +1,21 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  Router,
+  RouterStateSnapshot,
+  UrlTree,
+  provideRouter,
+} from '@angular/router';
 import { roleGuard } from './role-guard';
 import { Session } from './session';
 
 describe('roleGuard', () => {
   const run = () =>
     TestBed.runInInjectionContext(() =>
-      roleGuard('underwriter')({} as ActivatedRouteSnapshot, { url: '/accounts/103' } as RouterStateSnapshot),
+      roleGuard('underwriter')(
+        {} as ActivatedRouteSnapshot,
+        { url: '/accounts/103' } as RouterStateSnapshot,
+      ),
     );
 
   beforeEach(() => {
@@ -23,6 +32,8 @@ describe('roleGuard', () => {
     TestBed.inject(Session).role.set('viewer');
     const result = run();
     expect(result).toBeInstanceOf(UrlTree);
-    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/forbidden?from=%2Faccounts%2F103');
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe(
+      '/forbidden?from=%2Faccounts%2F103',
+    );
   });
 });

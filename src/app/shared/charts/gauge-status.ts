@@ -18,7 +18,10 @@ export function gaugeStatus(goal: GaugeGoal): GaugeStatus {
   const delta = Math.round((goal.value - target) * 10) / 10;
   const good = goal.betterWhen === 'lower' ? delta <= 0 : delta >= 0;
   const sign = delta > 0 ? '+' : '';
-  return { text: `${sign}${delta}% (${good ? 'GOOD' : 'OFF TARGET'})`, tone: good ? 'good' : 'bad' };
+  return {
+    text: `${sign}${delta}% (${good ? 'GOOD' : 'OFF TARGET'})`,
+    tone: good ? 'good' : 'bad',
+  };
 }
 
 /** Position of a value on the gauge scale, clamped to 0–100 (%). */

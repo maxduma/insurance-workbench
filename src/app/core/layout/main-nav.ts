@@ -53,10 +53,22 @@ const NAV_ITEMS: NavItem[] = [
       </ul>
       @if (canScrollBack() || canScrollForward()) {
         <div class="nav__arrows">
-          <button type="button" class="nav__arrow" aria-label="Scroll navigation left" [disabled]="!canScrollBack()" (click)="scroll(-1)">
+          <button
+            type="button"
+            class="nav__arrow"
+            aria-label="Scroll navigation left"
+            [disabled]="!canScrollBack()"
+            (click)="scroll(-1)"
+          >
             <app-icon name="arrow-left" />
           </button>
-          <button type="button" class="nav__arrow" aria-label="Scroll navigation right" [disabled]="!canScrollForward()" (click)="scroll(1)">
+          <button
+            type="button"
+            class="nav__arrow"
+            aria-label="Scroll navigation right"
+            [disabled]="!canScrollForward()"
+            (click)="scroll(1)"
+          >
             <app-icon name="arrow-right" />
           </button>
         </div>

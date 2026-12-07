@@ -11,7 +11,12 @@ describe('AccountsListStore', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), AccountsListStore],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        AccountsListStore,
+      ],
     });
     // provideRouter() exposes the root ActivatedRoute, which is what the store reads.
     await TestBed.inject(Router).navigateByUrl('/?q=acme&page=2');
@@ -36,7 +41,9 @@ describe('AccountsListStore', () => {
 
     store.setSearch('maritime');
     TestBed.tick();
-    const second = backend.expectOne((r) => r.url === '/api/accounts' && r.params.get('q') === 'maritime');
+    const second = backend.expectOne(
+      (r) => r.url === '/api/accounts' && r.params.get('q') === 'maritime',
+    );
 
     expect(first.cancelled).toBe(true);
     second.flush([{ id: 103, name: 'Maritime Logistics Corp' } as Account], {

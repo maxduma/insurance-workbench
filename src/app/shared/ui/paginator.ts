@@ -44,11 +44,23 @@ import { Icon } from './icon';
     </label>
     <span aria-live="polite">{{ rangeLabel() }}</span>
     <div class="pages">
-      <button type="button" class="icon-btn" aria-label="Previous page" [disabled]="page() <= 1" (click)="pageChange.emit(page() - 1)">
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label="Previous page"
+        [disabled]="page() <= 1"
+        (click)="pageChange.emit(page() - 1)"
+      >
         <app-icon name="chevron-left" />
       </button>
       <span>Page {{ page() }} of {{ pageCount() }}</span>
-      <button type="button" class="icon-btn" aria-label="Next page" [disabled]="page() >= pageCount()" (click)="pageChange.emit(page() + 1)">
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label="Next page"
+        [disabled]="page() >= pageCount()"
+        (click)="pageChange.emit(page() + 1)"
+      >
         <app-icon name="chevron-right" />
       </button>
     </div>

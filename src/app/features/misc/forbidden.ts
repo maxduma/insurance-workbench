@@ -15,7 +15,9 @@ import { Session } from '../../core/auth/session';
         <strong>{{ session.role() }}</strong> role.
       </p>
       <div class="misc__actions">
-        <button type="button" class="btn btn--primary" (click)="becomeUnderwriter()">Switch to underwriter</button>
+        <button type="button" class="btn btn--primary" (click)="becomeUnderwriter()">
+          Switch to underwriter
+        </button>
         <a class="btn btn--ghost" routerLink="/dashboard">Back to dashboard</a>
       </div>
     </section>

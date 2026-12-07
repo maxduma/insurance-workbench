@@ -9,7 +9,9 @@ import { RouterLink } from '@angular/router';
   template: `
     <section class="card misc">
       <h2 class="section-title">{{ heading() }}</h2>
-      <p class="muted">This section is outside the scope of the assignment and is not implemented yet.</p>
+      <p class="muted">
+        This section is outside the scope of the assignment and is not implemented yet.
+      </p>
       <a class="btn btn--primary" routerLink="/dashboard">Back to dashboard</a>
     </section>
   `,

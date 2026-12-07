@@ -17,7 +17,9 @@ import { AccountDetailStore } from '../data/account-detail-store';
         <ol>
           <li><a routerLink="/dashboard">Dashboard</a></li>
           <li><a routerLink="/accounts">Accounts</a></li>
-          <li><span aria-current="page">{{ account.name }}</span></li>
+          <li>
+            <span aria-current="page">{{ account.name }}</span>
+          </li>
         </ol>
       </nav>
 
@@ -27,7 +29,13 @@ import { AccountDetailStore } from '../data/account-detail-store';
             <svg viewBox="0 0 100 100" class="logo__waves">
               <path d="M8 62c14-10 26-10 40 0s26 10 44 0v38H8z" fill="#1d6fb8" />
               <path d="M8 72c14-10 26-10 40 0s26 10 44 0v28H8z" fill="#0d4f8f" />
-              <path d="M30 52c6-14 18-22 34-22-10 6-16 14-18 24" fill="none" stroke="#1d6fb8" stroke-width="5" stroke-linecap="round" />
+              <path
+                d="M30 52c6-14 18-22 34-22-10 6-16 14-18 24"
+                fill="none"
+                stroke="#1d6fb8"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
             </svg>
             <span class="logo__initials">{{ initials() }}</span>
           </div>

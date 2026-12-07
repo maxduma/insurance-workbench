@@ -65,7 +65,9 @@ const SECTIONS: DetailSection[] = [
                 (click)="toggle(section.id)"
               >
                 <span>{{ section.label }}</span>
-                <span class="group__count" [attr.aria-label]="section.count + ' items'">{{ section.count }}</span>
+                <span class="group__count" [attr.aria-label]="section.count + ' items'">{{
+                  section.count
+                }}</span>
               </button>
               @if (expanded().has(section.id)) {
                 <ul [id]="'details-group-' + section.id" class="group__items">

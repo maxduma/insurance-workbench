@@ -22,7 +22,10 @@ export class TaskInbox {
   readonly items = computed(() => this.state().data ?? []);
 
   readonly countsByQueue = computed(() => {
-    const counts = Object.fromEntries(WORK_QUEUES.map((q) => [q, 0])) as Record<WorkQueueId, number>;
+    const counts = Object.fromEntries(WORK_QUEUES.map((q) => [q, 0])) as Record<
+      WorkQueueId,
+      number
+    >;
     for (const item of this.items()) counts[item.queue]++;
     return counts;
   });

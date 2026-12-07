@@ -46,7 +46,16 @@ export const DEFAULT_ACCOUNTS_QUERY: AccountsQuery = {
 };
 
 /** Query-param keys owned by the accounts table (other widgets may add their own). */
-export const ACCOUNTS_QUERY_KEYS = ['q', 'status', 'appetite', 'sort', 'order', 'page', 'size', 'group'] as const;
+export const ACCOUNTS_QUERY_KEYS = [
+  'q',
+  'status',
+  'appetite',
+  'sort',
+  'order',
+  'page',
+  'size',
+  'group',
+] as const;
 
 function oneOf<T extends string>(value: string | null, allowed: readonly T[]): T | null {
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : null;

@@ -2,7 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CdkMenu, CdkMenuItemCheckbox, CdkMenuItemRadio, CdkMenuTrigger, CdkMenuGroup } from '@angular/cdk/menu';
+import {
+  CdkMenu,
+  CdkMenuItemCheckbox,
+  CdkMenuItemRadio,
+  CdkMenuTrigger,
+  CdkMenuGroup,
+} from '@angular/cdk/menu';
 import { ReferenceDataApi } from '../data/reference-data-api';
 import { Role, ROLES, Session } from '../auth/session';
 import { TaskInbox } from '../tasks/task-inbox';
@@ -12,21 +18,41 @@ import { Icon } from '../../shared/ui/icon';
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, CdkMenuTrigger, CdkMenu, CdkMenuGroup, CdkMenuItemRadio, CdkMenuItemCheckbox, Avatar, Icon],
+  imports: [
+    FormsModule,
+    CdkMenuTrigger,
+    CdkMenu,
+    CdkMenuGroup,
+    CdkMenuItemRadio,
+    CdkMenuItemCheckbox,
+    Avatar,
+    Icon,
+  ],
   styleUrl: './app-header.scss',
   template: `
     <header class="header">
       <p class="header__greeting">
         Hi {{ firstName() }}, welcome!
         @if (inbox.status() !== 'loading' || inbox.items().length) {
-          <span>You have {{ inbox.openCount() }} open {{ inbox.openCount() === 1 ? 'task' : 'tasks' }}.</span>
+          <span
+            >You have {{ inbox.openCount() }} open
+            {{ inbox.openCount() === 1 ? 'task' : 'tasks' }}.</span
+          >
         }
       </p>
 
       <form class="header__search" role="search" (submit)="search($event)">
         <label for="global-search" class="visually-hidden">Search accounts</label>
         <app-icon name="search" [size]="18" />
-        <input id="global-search" class="input" type="search" name="q" placeholder="Search" [(ngModel)]="query" autocomplete="off" />
+        <input
+          id="global-search"
+          class="input"
+          type="search"
+          name="q"
+          placeholder="Search"
+          [(ngModel)]="query"
+          autocomplete="off"
+        />
       </form>
 
       <button
@@ -43,8 +69,16 @@ import { Icon } from '../../shared/ui/icon';
           <p class="menu__label">Mock role</p>
           <div cdkMenuGroup>
             @for (role of roles; track role) {
-              <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="session.role() === role" (cdkMenuItemTriggered)="setRole(role)">
-                <span class="menu__check" aria-hidden="true">{{ session.role() === role ? '✓' : '' }}</span>
+              <button
+                type="button"
+                class="menu__item"
+                cdkMenuItemRadio
+                [cdkMenuItemChecked]="session.role() === role"
+                (cdkMenuItemTriggered)="setRole(role)"
+              >
+                <span class="menu__check" aria-hidden="true">{{
+                  session.role() === role ? '✓' : ''
+                }}</span>
                 {{ role === 'underwriter' ? 'Underwriter (can edit)' : 'Viewer (read-only)' }}
               </button>
             }
@@ -57,7 +91,9 @@ import { Icon } from '../../shared/ui/icon';
             [cdkMenuItemChecked]="session.simulateFailures()"
             (cdkMenuItemTriggered)="session.simulateFailures.set(!session.simulateFailures())"
           >
-            <span class="menu__check" aria-hidden="true">{{ session.simulateFailures() ? '✓' : '' }}</span>
+            <span class="menu__check" aria-hidden="true">{{
+              session.simulateFailures() ? '✓' : ''
+            }}</span>
             Simulate API failures on save
           </button>
         </div>

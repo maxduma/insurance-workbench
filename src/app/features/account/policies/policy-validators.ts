@@ -1,9 +1,4 @@
-import {
-  AbstractControl,
-  AsyncValidatorFn,
-  ValidationErrors,
-  ValidatorFn,
-} from '@angular/forms';
+import { AbstractControl, AsyncValidatorFn, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { Observable, catchError, map, of, switchMap, take, timer } from 'rxjs';
 import { PolicyNoCheck } from '../../../core/data/policies-api';
 
@@ -36,7 +31,9 @@ export function uniquePolicyNoValidator(
  * Cross-field rules: bound policies need both dates, and expiration must follow
  * the effective date. Pending policies may not have dates yet.
  */
-export const policyDatesValidator: ValidatorFn = (group: AbstractControl): ValidationErrors | null => {
+export const policyDatesValidator: ValidatorFn = (
+  group: AbstractControl,
+): ValidationErrors | null => {
   const status = group.get('status')?.value as string | undefined;
   const effective = group.get('effective')?.value as string | undefined;
   const expiration = group.get('expiration')?.value as string | undefined;

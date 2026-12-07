@@ -23,7 +23,9 @@ export interface ExposureShare {
 
 const round1 = (value: number): number => Math.round(value * 10) / 10;
 
-export function policyRateChange(policy: Pick<Policy, 'expiringPremium' | 'premium'>): number | null {
+export function policyRateChange(
+  policy: Pick<Policy, 'expiringPremium' | 'premium'>,
+): number | null {
   const change = percentChange(policy.expiringPremium, policy.premium);
   return change === null ? null : round1(change);
 }
@@ -62,7 +64,8 @@ export function policyTotals(policies: readonly Policy[]): PolicyTotals {
 export function exposureDistribution(policies: readonly Policy[]): ExposureShare[] {
   const byLine = new Map<string, number>();
   for (const policy of policies) {
-    if (policy.lob === 'Umbrella' || policy.status === 'Cancelled' || policy.status === 'Expired') continue;
+    if (policy.lob === 'Umbrella' || policy.status === 'Cancelled' || policy.status === 'Expired')
+      continue;
     byLine.set(policy.lob, (byLine.get(policy.lob) ?? 0) + policy.premium);
   }
   const total = [...byLine.values()].reduce((acc, value) => acc + value, 0);

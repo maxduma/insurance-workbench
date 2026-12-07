@@ -17,7 +17,8 @@ export class WinnabilityPanel {
   protected readonly store = inject(AccountDetailStore);
 
   protected readonly trend = computed(
-    () => this.store.winnability().data?.history.map((h) => ({ label: h.label, value: h.score })) ?? [],
+    () =>
+      this.store.winnability().data?.history.map((h) => ({ label: h.label, value: h.score })) ?? [],
   );
 
   protected readonly position = computed(() => {

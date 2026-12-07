@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ToastService } from '../../../core/notifications/toast-service';
@@ -28,7 +36,9 @@ export const REPLY_MAX_LENGTH = 2000;
         {{ message().subject }}
       </h3>
       <p class="message__from">{{ message().from }} // {{ message().sentAt | date: 'MMM d' }}</p>
-      <p class="message__body" [class.is-clamped]="message().status !== 'new'">{{ message().body }}</p>
+      <p class="message__body" [class.is-clamped]="message().status !== 'new'">
+        {{ message().body }}
+      </p>
 
       @if (message().attachments) {
         <p class="message__attachments">
@@ -38,9 +48,20 @@ export const REPLY_MAX_LENGTH = 2000;
 
       @if (message().status !== 'responded') {
         @if (!replying()) {
-          <button type="button" class="btn btn--primary" [disabled]="!store.canEdit()" (click)="startReply()">Reply</button>
+          <button
+            type="button"
+            class="btn btn--primary"
+            [disabled]="!store.canEdit()"
+            (click)="startReply()"
+          >
+            Reply
+          </button>
         } @else {
-          <form class="reply" (ngSubmit)="send()" [attr.aria-label]="'Reply to ' + message().subject">
+          <form
+            class="reply"
+            (ngSubmit)="send()"
+            [attr.aria-label]="'Reply to ' + message().subject"
+          >
             <div class="field">
               <label class="field__label" [for]="'reply-' + message().id">Your reply</label>
               <textarea
@@ -78,7 +99,14 @@ export const REPLY_MAX_LENGTH = 2000;
                   Send reply
                 }
               </button>
-              <button type="button" class="btn btn--ghost" [disabled]="sending()" (click)="cancel()">Cancel</button>
+              <button
+                type="button"
+                class="btn btn--ghost"
+                [disabled]="sending()"
+                (click)="cancel()"
+              >
+                Cancel
+              </button>
             </div>
           </form>
         }
@@ -101,7 +129,11 @@ export class MessageCard {
   protected readonly submitError = signal<string | null>(null);
   protected readonly body = new FormControl('', {
     nonNullable: true,
-    validators: [Validators.required, Validators.minLength(REPLY_MIN_LENGTH), Validators.maxLength(REPLY_MAX_LENGTH)],
+    validators: [
+      Validators.required,
+      Validators.minLength(REPLY_MIN_LENGTH),
+      Validators.maxLength(REPLY_MAX_LENGTH),
+    ],
   });
 
   protected showError(): boolean {

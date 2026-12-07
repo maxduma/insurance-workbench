@@ -36,8 +36,12 @@ export interface ConfirmDialogData {
     <h2 id="confirm-title">{{ data.title }}</h2>
     <p class="muted" id="confirm-message">{{ data.message }}</p>
     <div class="actions">
-      <button type="button" class="btn btn--ghost" cdkFocusInitial (click)="ref.close(false)">Cancel</button>
-      <button type="button" class="btn btn--danger" (click)="ref.close(true)">{{ data.confirmLabel ?? 'Confirm' }}</button>
+      <button type="button" class="btn btn--ghost" cdkFocusInitial (click)="ref.close(false)">
+        Cancel
+      </button>
+      <button type="button" class="btn btn--danger" (click)="ref.close(true)">
+        {{ data.confirmLabel ?? 'Confirm' }}
+      </button>
     </div>
   `,
 })

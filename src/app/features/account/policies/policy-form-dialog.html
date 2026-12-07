@@ -1,7 +1,19 @@
-<form class="dialog" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="policy-dialog-title">
+<form
+  class="dialog"
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  novalidate
+  aria-labelledby="policy-dialog-title"
+>
   <header class="dialog__header">
     <h2 id="policy-dialog-title">{{ editing ? 'Edit policy' : 'Add policy' }}</h2>
-    <button type="button" class="icon-btn" aria-label="Close dialog" [disabled]="saving()" (click)="close()">
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="Close dialog"
+      [disabled]="saving()"
+      (click)="close()"
+    >
       <app-icon name="close" />
     </button>
   </header>
@@ -20,7 +32,9 @@
       />
       <span id="policy-no-hint" class="field__hint" aria-live="polite">
         @if (form.controls.policyNo.pending) {
-          <span class="checking"><span class="spinner" aria-hidden="true"></span> Checking availability…</span>
+          <span class="checking"
+            ><span class="spinner" aria-hidden="true"></span> Checking availability…</span
+          >
         } @else if (showError('policyNo')) {
           <span class="field__error">
             @if (form.controls.policyNo.hasError('required')) {
@@ -42,7 +56,13 @@
     <div class="grid">
       <div class="field">
         <label class="field__label" for="policy-lob">Line of business *</label>
-        <select id="policy-lob" class="field__control" formControlName="lob" [attr.aria-invalid]="showError('lob')" aria-describedby="policy-lob-error">
+        <select
+          id="policy-lob"
+          class="field__control"
+          formControlName="lob"
+          [attr.aria-invalid]="showError('lob')"
+          aria-describedby="policy-lob-error"
+        >
           <option value="" disabled>Select a line</option>
           @for (line of lines; track line) {
             <option [value]="line">{{ line }}</option>
@@ -64,12 +84,26 @@
 
       <div class="field">
         <label class="field__label" for="policy-effective">Effective date</label>
-        <input id="policy-effective" class="field__control" type="date" formControlName="effective" [attr.aria-invalid]="showDatesError()" aria-describedby="policy-dates-error" />
+        <input
+          id="policy-effective"
+          class="field__control"
+          type="date"
+          formControlName="effective"
+          [attr.aria-invalid]="showDatesError()"
+          aria-describedby="policy-dates-error"
+        />
       </div>
 
       <div class="field">
         <label class="field__label" for="policy-expiration">Expiration date</label>
-        <input id="policy-expiration" class="field__control" type="date" formControlName="expiration" [attr.aria-invalid]="showDatesError()" aria-describedby="policy-dates-error" />
+        <input
+          id="policy-expiration"
+          class="field__control"
+          type="date"
+          formControlName="expiration"
+          [attr.aria-invalid]="showDatesError()"
+          aria-describedby="policy-dates-error"
+        />
       </div>
     </div>
     @if (showDatesError()) {
@@ -86,7 +120,9 @@
       <legend class="field__label">Premiums (USD)</legend>
       @for (field of moneyFields; track field.key) {
         <div class="field">
-          <label class="field__label" [for]="'policy-' + field.key">{{ field.label }}{{ field.key === 'premium' ? ' *' : '' }}</label>
+          <label class="field__label" [for]="'policy-' + field.key"
+            >{{ field.label }}{{ field.key === 'premium' ? ' *' : '' }}</label
+          >
           <input
             class="field__control"
             type="number"
@@ -100,16 +136,32 @@
           />
           @if (showError(field.key)) {
             <span class="field__error" [id]="'policy-' + field.key + '-error'">
-              {{ field.key === 'premium' ? 'Renewal premium must be greater than 0.' : 'Enter an amount of 0 or more.' }}
+              {{
+                field.key === 'premium'
+                  ? 'Renewal premium must be greater than 0.'
+                  : 'Enter an amount of 0 or more.'
+              }}
             </span>
           }
         </div>
       }
       <div class="field">
         <label class="field__label" for="policy-loss-ratio">Loss ratio (%)</label>
-        <input id="policy-loss-ratio" class="field__control" type="number" min="0" max="200" step="0.1" formControlName="lossRatio" [attr.aria-invalid]="showError('lossRatio')" aria-describedby="policy-loss-ratio-error" />
+        <input
+          id="policy-loss-ratio"
+          class="field__control"
+          type="number"
+          min="0"
+          max="200"
+          step="0.1"
+          formControlName="lossRatio"
+          [attr.aria-invalid]="showError('lossRatio')"
+          aria-describedby="policy-loss-ratio-error"
+        />
         @if (showError('lossRatio')) {
-          <span id="policy-loss-ratio-error" class="field__error">Loss ratio must be between 0 and 200.</span>
+          <span id="policy-loss-ratio-error" class="field__error"
+            >Loss ratio must be between 0 and 200.</span
+          >
         }
       </div>
     </fieldset>
@@ -120,7 +172,9 @@
   </div>
 
   <footer class="dialog__footer">
-    <button type="button" class="btn btn--ghost" [disabled]="saving()" (click)="close()">Cancel</button>
+    <button type="button" class="btn btn--ghost" [disabled]="saving()" (click)="close()">
+      Cancel
+    </button>
     <button type="submit" class="btn btn--primary" [disabled]="saving() || form.pending">
       @if (saving()) {
         <span class="spinner" aria-hidden="true"></span> Saving…

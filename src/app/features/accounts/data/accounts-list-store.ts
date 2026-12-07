@@ -4,7 +4,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, combineLatest, map, startWith, switchMap } from 'rxjs';
 import { AccountsApi } from '../../../core/data/accounts-api';
 import { Account, AccountStatus, Appetite, Page } from '../../../core/models/account';
-import { LOADING, LoadState, keepPreviousData, toLoadState } from '../../../shared/utils/load-state';
+import {
+  LOADING,
+  LoadState,
+  keepPreviousData,
+  toLoadState,
+} from '../../../shared/utils/load-state';
 import {
   AccountGroupField,
   AccountSortField,
@@ -59,11 +64,13 @@ export class AccountsListStore {
   readonly rows = computed<AccountRow[]>(() => {
     const group = this.query().group;
     const accounts = this.accounts();
-    if (!group) return accounts.map((account) => ({ kind: 'account', key: `a${account.id}`, account }));
+    if (!group)
+      return accounts.map((account) => ({ kind: 'account', key: `a${account.id}`, account }));
 
     const rows: AccountRow[] = [];
     const counts = new Map<string, number>();
-    for (const account of accounts) counts.set(String(account[group]), (counts.get(String(account[group])) ?? 0) + 1);
+    for (const account of accounts)
+      counts.set(String(account[group]), (counts.get(String(account[group])) ?? 0) + 1);
     let current: string | null = null;
     for (const account of accounts) {
       const value = String(account[group]);

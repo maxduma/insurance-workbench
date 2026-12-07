@@ -20,9 +20,19 @@
     }
   </div>
 
-  <div id="wq-panel" class="panel scroll-x" role="tabpanel" [attr.aria-labelledby]="'wq-tab-' + activeTab()">
+  <div
+    id="wq-panel"
+    class="panel scroll-x"
+    role="tabpanel"
+    [attr.aria-labelledby]="'wq-tab-' + activeTab()"
+  >
     @if (inbox.status() === 'error' && !inbox.items().length) {
-      <app-state-message kind="error" [message]="inbox.error() ?? ''" [retryable]="true" (retry)="inbox.reload()" />
+      <app-state-message
+        kind="error"
+        [message]="inbox.error() ?? ''"
+        [retryable]="true"
+        (retry)="inbox.reload()"
+      />
     } @else {
       <table class="data-table" [attr.aria-busy]="inbox.status() === 'loading'">
         <thead>
@@ -56,7 +66,11 @@
                   <span class="cell-sub">{{ item.line }}</span>
                 </td>
                 <td>{{ item.type }}</td>
-                <td><app-status-dot [tone]="statusTone[item.status]">{{ item.status }}</app-status-dot></td>
+                <td>
+                  <app-status-dot [tone]="statusTone[item.status]">{{
+                    item.status
+                  }}</app-status-dot>
+                </td>
                 <td>{{ item.created | date: 'MM/dd/yyyy' }}</td>
                 <td class="actions">
                   <button
@@ -72,7 +86,9 @@
               </tr>
             } @empty {
               <tr>
-                <td colspan="6"><app-state-message message="Nothing in this queue. Nice work!" /></td>
+                <td colspan="6">
+                  <app-state-message message="Nothing in this queue. Nice work!" />
+                </td>
               </tr>
             }
           }
@@ -84,7 +100,13 @@
 
 <ng-template #itemMenu let-item>
   <div class="menu" cdkMenu>
-    <button type="button" class="menu__item" cdkMenuItem [cdkMenuItemDisabled]="item.accountId === null" (cdkMenuItemTriggered)="openAccount(item)">
+    <button
+      type="button"
+      class="menu__item"
+      cdkMenuItem
+      [cdkMenuItemDisabled]="item.accountId === null"
+      (cdkMenuItemTriggered)="openAccount(item)"
+    >
       <app-icon name="open" [size]="16" /> Open account
     </button>
     <button

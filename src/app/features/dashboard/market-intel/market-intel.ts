@@ -75,11 +75,25 @@ const IMPACT_TONES: Record<NewsItem['impact'], Tone> = {
           <ul>
             @for (item of news().data; track item.id) {
               <li>
-                <span class="dot" [class]="'dot tone-' + impactTone[item.impact]" aria-hidden="true"></span>
+                <span
+                  class="dot"
+                  [class]="'dot tone-' + impactTone[item.impact]"
+                  aria-hidden="true"
+                ></span>
                 <p class="title">
-                  <span class="visually-hidden">{{ item.impact === 'negative' ? 'Risk' : item.impact === 'warning' ? 'Watch' : 'Info' }}: </span>
+                  <span class="visually-hidden"
+                    >{{
+                      item.impact === 'negative'
+                        ? 'Risk'
+                        : item.impact === 'warning'
+                          ? 'Watch'
+                          : 'Info'
+                    }}:
+                  </span>
                   {{ item.title }}
-                  <span class="meta">{{ item.source }} · {{ item.publishedAt | date: 'MMM d' }}</span>
+                  <span class="meta"
+                    >{{ item.source }} · {{ item.publishedAt | date: 'MMM d' }}</span
+                  >
                 </p>
               </li>
             } @empty {

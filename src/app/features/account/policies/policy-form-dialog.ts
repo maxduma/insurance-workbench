@@ -22,7 +22,13 @@ export interface PolicyFormData {
   policy?: Policy;
 }
 
-const MONEY_FIELDS = ['expiringTech', 'expiringPremium', 'renewalToTech', 'renewalTech', 'premium'] as const;
+const MONEY_FIELDS = [
+  'expiringTech',
+  'expiringPremium',
+  'renewalToTech',
+  'renewalTech',
+  'premium',
+] as const;
 
 @Component({
   selector: 'app-policy-form-dialog',
@@ -73,11 +79,17 @@ export class PolicyFormDialog {
       effective: [this.editing?.effective ?? ''],
       expiration: [this.editing?.expiration ?? ''],
       expiringTech: [this.editing?.expiringTech ?? 0, [Validators.required, Validators.min(0)]],
-      expiringPremium: [this.editing?.expiringPremium ?? 0, [Validators.required, Validators.min(0)]],
+      expiringPremium: [
+        this.editing?.expiringPremium ?? 0,
+        [Validators.required, Validators.min(0)],
+      ],
       renewalToTech: [this.editing?.renewalToTech ?? 0, [Validators.required, Validators.min(0)]],
       renewalTech: [this.editing?.renewalTech ?? 0, [Validators.required, Validators.min(0)]],
       premium: [this.editing?.premium ?? 0, [Validators.required, Validators.min(1)]],
-      lossRatio: [this.editing?.lossRatio ?? (null as number | null), [Validators.min(0), Validators.max(200)]],
+      lossRatio: [
+        this.editing?.lossRatio ?? (null as number | null),
+        [Validators.min(0), Validators.max(200)],
+      ],
     },
     { validators: [policyDatesValidator] },
   );
@@ -131,24 +143,28 @@ export class PolicyFormDialog {
         this.saving.set(false);
         this.dialogRef.disableClose = false;
         this.form.enable({ emitEvent: false });
-        this.submitError.set(`${errorMessage(error)} Changes were rolled back — you can try again.`);
+        this.submitError.set(
+          `${errorMessage(error)} Changes were rolled back — you can try again.`,
+        );
       },
     });
   }
 
   private toDraft(): PolicyDraft {
     const value = this.form.getRawValue();
-    const money = Object.fromEntries(MONEY_FIELDS.map((key) => [key, Number(value[key]) || 0])) as Pick<
-      PolicyDraft,
-      (typeof MONEY_FIELDS)[number]
-    >;
+    const money = Object.fromEntries(
+      MONEY_FIELDS.map((key) => [key, Number(value[key]) || 0]),
+    ) as Pick<PolicyDraft, (typeof MONEY_FIELDS)[number]>;
     return {
       policyNo: value.policyNo.trim().toUpperCase(),
       lob: value.lob as PolicyLine,
       status: value.status,
       effective: value.effective || null,
       expiration: value.expiration || null,
-      lossRatio: value.lossRatio === null || (value.lossRatio as unknown) === '' ? null : Number(value.lossRatio),
+      lossRatio:
+        value.lossRatio === null || (value.lossRatio as unknown) === ''
+          ? null
+          : Number(value.lossRatio),
       ...money,
     };
   }

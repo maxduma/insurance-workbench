@@ -24,11 +24,20 @@ import { gaugeStatus, scalePosition } from './gauge-status';
       </span>
       <div class="gauge__track" aria-hidden="true">
         @for (band of bands(); track $index) {
-          <span class="gauge__band" [class]="'gauge__band tone-' + band.tone" [style.width.%]="band.width"></span>
+          <span
+            class="gauge__band"
+            [class]="'gauge__band tone-' + band.tone"
+            [style.width.%]="band.width"
+          ></span>
         }
         <span class="gauge__value" [style.left.%]="valuePosition()">{{ goal().value }}%</span>
       </div>
-      <span class="gauge__status" [class]="'gauge__status tone-' + status().tone" [style.left.%]="valuePosition()" aria-hidden="true">
+      <span
+        class="gauge__status"
+        [class]="'gauge__status tone-' + status().tone"
+        [style.left.%]="valuePosition()"
+        aria-hidden="true"
+      >
         <span class="gauge__marker gauge__marker--up"></span>
         <span class="gauge__status-text">{{ status().text }}</span>
       </span>
@@ -40,10 +49,14 @@ export class GaugeBar {
 
   protected readonly labelId = computed(() => `gauge-${this.goal().id}`);
   protected readonly status = computed(() => gaugeStatus(this.goal()));
-  protected readonly valuePosition = computed(() => scalePosition(this.goal().value, this.goal().scale));
+  protected readonly valuePosition = computed(() =>
+    scalePosition(this.goal().value, this.goal().scale),
+  );
   protected readonly targetPosition = computed(() => {
     const goal = this.goal();
-    const target = goal.targetRange ? (goal.targetRange[0] + goal.targetRange[1]) / 2 : (goal.target ?? 0);
+    const target = goal.targetRange
+      ? (goal.targetRange[0] + goal.targetRange[1]) / 2
+      : (goal.target ?? 0);
     return scalePosition(target, goal.scale);
   });
   protected readonly targetLabel = computed(() => {
@@ -56,6 +69,7 @@ export class GaugeBar {
     return bands.map((band) => ({ tone: band.tone, width: ((band.to - band.from) / span) * 100 }));
   });
   protected readonly valueText = computed(
-    () => `${this.goal().value}%, target ${this.targetLabel()}, ${this.status().text.toLowerCase()}`,
+    () =>
+      `${this.goal().value}%, target ${this.targetLabel()}, ${this.status().text.toLowerCase()}`,
   );
 }

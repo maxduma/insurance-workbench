@@ -34,7 +34,13 @@ describe('accounts query <-> URL', () => {
 
   it('falls back to defaults for invalid or tampered values', () => {
     const query = parseAccountsQuery(
-      convertToParamMap({ status: 'Hacked,Active', sort: 'password', page: '-3', size: '1000', group: 'x' }),
+      convertToParamMap({
+        status: 'Hacked,Active',
+        sort: 'password',
+        page: '-3',
+        size: '1000',
+        group: 'x',
+      }),
     );
     expect(query).toEqual({ ...DEFAULT_ACCOUNTS_QUERY, status: ['Active'] });
   });
@@ -42,7 +48,14 @@ describe('accounts query <-> URL', () => {
   it('round-trips through serialize/parse and drops defaults from the URL', () => {
     const query = { ...DEFAULT_ACCOUNTS_QUERY, q: 'acme', status: ['Pending' as const], page: 3 };
     const params = serializeAccountsQuery(query);
-    expect(params).toMatchObject({ q: 'acme', status: 'Pending', page: 3, size: null, sort: null, order: null });
+    expect(params).toMatchObject({
+      q: 'acme',
+      status: 'Pending',
+      page: 3,
+      size: null,
+      sort: null,
+      order: null,
+    });
     const cleaned = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== null));
     expect(parseAccountsQuery(convertToParamMap(cleaned))).toEqual(query);
   });

@@ -184,7 +184,9 @@ export class AccountDetailStore {
   }
 
   private patchMessage(id: number, patch: Partial<Message>): void {
-    this.messages.update((list) => list.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+    this.messages.update((list) =>
+      list.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    );
   }
 
   // ---- Helpers ----------------------------------------------------------------

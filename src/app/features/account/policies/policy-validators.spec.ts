@@ -7,7 +7,9 @@ describe('uniquePolicyNoValidator', () => {
   afterEach(() => vi.useRealTimers());
 
   it('debounces input and only checks the latest value', () => {
-    const check = vi.fn((policyNo: string) => of({ policyNo, unique: policyNo !== 'MC-2026-0001' }));
+    const check = vi.fn((policyNo: string) =>
+      of({ policyNo, unique: policyNo !== 'MC-2026-0001' }),
+    );
     const control = new FormControl('', {
       nonNullable: true,
       asyncValidators: [uniquePolicyNoValidator(check, () => null, 400)],
@@ -39,7 +41,11 @@ describe('uniquePolicyNoValidator', () => {
 describe('policyDatesValidator', () => {
   const group = (status: string, effective: string, expiration: string) =>
     new FormGroup(
-      { status: new FormControl(status), effective: new FormControl(effective), expiration: new FormControl(expiration) },
+      {
+        status: new FormControl(status),
+        effective: new FormControl(effective),
+        expiration: new FormControl(expiration),
+      },
       { validators: policyDatesValidator },
     );
 

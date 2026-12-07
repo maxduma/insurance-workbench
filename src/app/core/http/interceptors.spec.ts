@@ -64,7 +64,10 @@ describe('HTTP interceptors', () => {
       http.post('/api/policies', {}).subscribe({ error: (e: unknown) => (error = e) });
       backend
         .expectOne('/api/policies')
-        .flush({ message: 'Policy number MC-1 already exists.' }, { status: 409, statusText: 'Conflict' });
+        .flush(
+          { message: 'Policy number MC-1 already exists.' },
+          { status: 409, statusText: 'Conflict' },
+        );
 
       expect(error).toBeInstanceOf(ApiError);
       expect((error as ApiError).status).toBe(409);
@@ -73,9 +76,13 @@ describe('HTTP interceptors', () => {
 
     it('does not toast when the request opts out', () => {
       http
-        .get('/api/policies/check-unique', { context: new HttpContext().set(SKIP_ERROR_TOAST, true) })
+        .get('/api/policies/check-unique', {
+          context: new HttpContext().set(SKIP_ERROR_TOAST, true),
+        })
         .subscribe({ error: () => undefined });
-      backend.expectOne('/api/policies/check-unique').flush(null, { status: 404, statusText: 'Not Found' });
+      backend
+        .expectOne('/api/policies/check-unique')
+        .flush(null, { status: 404, statusText: 'Not Found' });
       expect(toasts.toasts()).toEqual([]);
     });
 

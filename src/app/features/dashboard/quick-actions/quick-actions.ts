@@ -30,7 +30,12 @@ import { ToastService } from '../../../core/notifications/toast-service';
 })
 export class QuickActions {
   private readonly toasts = inject(ToastService);
-  protected readonly actions = ['New Submission', 'Quote Builder', 'Risk Models', 'Documents Upload'];
+  protected readonly actions = [
+    'New Submission',
+    'Quote Builder',
+    'Risk Models',
+    'Documents Upload',
+  ];
 
   protected run(action: string): void {
     this.toasts.info(`“${action}” is outside the scope of this demo.`);

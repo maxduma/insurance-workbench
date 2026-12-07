@@ -48,7 +48,13 @@ describe('gaugeStatus', () => {
   });
 
   it('reports range targets', () => {
-    const retention: GaugeGoal = { ...base, betterWhen: 'range', target: undefined, targetRange: [85, 90], value: 88 };
+    const retention: GaugeGoal = {
+      ...base,
+      betterWhen: 'range',
+      target: undefined,
+      targetRange: [85, 90],
+      value: 88,
+    };
     expect(gaugeStatus(retention).text).toBe('ON TARGET');
     expect(gaugeStatus({ ...retention, value: 80 }).text).toBe('BELOW TARGET');
   });

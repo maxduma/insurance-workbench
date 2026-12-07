@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Account } from '../../core/models/account';
 import { Communication } from './communication/communication';

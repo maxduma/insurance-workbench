@@ -12,12 +12,25 @@ import { MessageCard } from './message-card';
 type StatusFilter = MessageStatus | 'all';
 type MessageGroup = 'none' | 'status' | 'from';
 
-const STATUS_LABELS: Record<MessageStatus, string> = { new: 'New', read: 'Read', responded: 'Responded' };
+const STATUS_LABELS: Record<MessageStatus, string> = {
+  new: 'New',
+  read: 'Read',
+  responded: 'Responded',
+};
 
 @Component({
   selector: 'app-communication',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, CdkMenuTrigger, CdkMenu, CdkMenuGroup, CdkMenuItemRadio, MessageCard, Skeleton, StateMessage],
+  imports: [
+    ReactiveFormsModule,
+    CdkMenuTrigger,
+    CdkMenu,
+    CdkMenuGroup,
+    CdkMenuItemRadio,
+    MessageCard,
+    Skeleton,
+    StateMessage,
+  ],
   styles: `
     :host {
       display: block;
@@ -53,7 +66,13 @@ const STATUS_LABELS: Record<MessageStatus, string> = { new: 'New', read: 'Read',
       <div class="card">
         <div class="toolbar">
           <label class="visually-hidden" for="message-search">Search messages</label>
-          <input id="message-search" class="input input--sm" type="search" placeholder="Search" [formControl]="search" />
+          <input
+            id="message-search"
+            class="input input--sm"
+            type="search"
+            placeholder="Search"
+            [formControl]="search"
+          />
           <button type="button" class="btn btn--outline" [cdkMenuTriggerFor]="filterMenu">
             Filter
             @let current = status();
@@ -61,7 +80,9 @@ const STATUS_LABELS: Record<MessageStatus, string> = { new: 'New', read: 'Read',
               <span class="visually-hidden">, {{ statusLabels[current] }}</span>
             }
           </button>
-          <button type="button" class="btn btn--outline" [cdkMenuTriggerFor]="groupMenu">Group</button>
+          <button type="button" class="btn btn--outline" [cdkMenuTriggerFor]="groupMenu">
+            Group
+          </button>
         </div>
 
         @if (store.messagesStatus() === 'loading' && !store.messages().length) {
@@ -71,7 +92,12 @@ const STATUS_LABELS: Record<MessageStatus, string> = { new: 'New', read: 'Read',
             }
           </div>
         } @else if (store.messagesStatus() === 'error') {
-          <app-state-message kind="error" [message]="store.messagesError() ?? ''" [retryable]="true" (retry)="store.refresh()" />
+          <app-state-message
+            kind="error"
+            [message]="store.messagesError() ?? ''"
+            [retryable]="true"
+            (retry)="store.refresh()"
+          />
         } @else {
           @for (group of groups(); track group.key) {
             @if (group.label) {
@@ -94,8 +120,16 @@ const STATUS_LABELS: Record<MessageStatus, string> = { new: 'New', read: 'Read',
         <p class="menu__label">Status</p>
         <div cdkMenuGroup>
           @for (option of statusOptions; track option) {
-            <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="status() === option" (cdkMenuItemTriggered)="status.set(option)">
-              <span class="menu__check" aria-hidden="true">{{ status() === option ? '✓' : '' }}</span>
+            <button
+              type="button"
+              class="menu__item"
+              cdkMenuItemRadio
+              [cdkMenuItemChecked]="status() === option"
+              (cdkMenuItemTriggered)="status.set(option)"
+            >
+              <span class="menu__check" aria-hidden="true">{{
+                status() === option ? '✓' : ''
+              }}</span>
               {{ option === 'all' ? 'All messages' : statusLabels[option] }}
             </button>
           }
@@ -108,8 +142,16 @@ const STATUS_LABELS: Record<MessageStatus, string> = { new: 'New', read: 'Read',
         <p class="menu__label">Group by</p>
         <div cdkMenuGroup>
           @for (option of groupOptions; track option.value) {
-            <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="group() === option.value" (cdkMenuItemTriggered)="group.set(option.value)">
-              <span class="menu__check" aria-hidden="true">{{ group() === option.value ? '✓' : '' }}</span>
+            <button
+              type="button"
+              class="menu__item"
+              cdkMenuItemRadio
+              [cdkMenuItemChecked]="group() === option.value"
+              (cdkMenuItemTriggered)="group.set(option.value)"
+            >
+              <span class="menu__check" aria-hidden="true">{{
+                group() === option.value ? '✓' : ''
+              }}</span>
               {{ option.label }}
             </button>
           }
@@ -144,11 +186,13 @@ export class Communication {
   protected readonly filtered = computed(() => {
     const term = this.term();
     const status = this.status();
-    return this.store.messages().filter(
-      (m) =>
-        (status === 'all' || m.status === status) &&
-        (!term || `${m.subject} ${m.from} ${m.body}`.toLowerCase().includes(term)),
-    );
+    return this.store
+      .messages()
+      .filter(
+        (m) =>
+          (status === 'all' || m.status === status) &&
+          (!term || `${m.subject} ${m.from} ${m.body}`.toLowerCase().includes(term)),
+      );
   });
 
   protected readonly groups = computed(() => {

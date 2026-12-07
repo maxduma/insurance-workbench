@@ -55,11 +55,19 @@ import { AccountDetailStore } from '../data/account-detail-store';
           @for (policy of store.policies(); track policy.id) {
             <li class="policy">
               <h3 class="policy__name">
-                <app-icon [name]="style(policy.lob).icon" [size]="28" [style.color]="style(policy.lob).color" />
+                <app-icon
+                  [name]="style(policy.lob).icon"
+                  [size]="28"
+                  [style.color]="style(policy.lob).color"
+                />
                 {{ policy.lob }}
               </h3>
-              <p class="policy__meta">Premium: {{ policy.premium | currency: 'USD' : 'symbol' : '1.0-2' }}</p>
-              <p class="policy__meta">Eff.Date: {{ policy.effective ? (policy.effective | date: 'M/d/yyyy') : '---' }}</p>
+              <p class="policy__meta">
+                Premium: {{ policy.premium | currency: 'USD' : 'symbol' : '1.0-2' }}
+              </p>
+              <p class="policy__meta">
+                Eff.Date: {{ policy.effective ? (policy.effective | date: 'M/d/yyyy') : '---' }}
+              </p>
             </li>
           } @empty {
             <li class="muted">No policies yet.</li>

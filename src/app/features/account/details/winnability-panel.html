@@ -9,7 +9,12 @@
     </div>
   }
   @case ('error') {
-    <app-state-message kind="error" [message]="store.winnability().error ?? ''" [retryable]="true" (retry)="store.refresh()" />
+    <app-state-message
+      kind="error"
+      [message]="store.winnability().error ?? ''"
+      [retryable]="true"
+      (retry)="store.refresh()"
+    />
   }
   @default {
     @if (store.winnability().data; as data) {
@@ -30,7 +35,9 @@
           <div class="position">
             <div class="position__bars" aria-hidden="true">
               @for (item of position(); track item.label) {
-                <span class="position__track"><span class="position__fill" [style.width.%]="item.value"></span></span>
+                <span class="position__track"
+                  ><span class="position__fill" [style.width.%]="item.value"></span
+                ></span>
               }
             </div>
             <ul class="position__legend">
@@ -54,7 +61,10 @@
                 <span class="factor__body">
                   <span class="factor__label">{{ factor.label }}</span>
                   <span class="factor__bar-row">
-                    <span class="factor__bar" [style.width.%]="barWidth(factor.impact) * 0.75"></span>
+                    <span
+                      class="factor__bar"
+                      [style.width.%]="barWidth(factor.impact) * 0.75"
+                    ></span>
                     <span class="factor__impact">+{{ factor.impact }}%</span>
                   </span>
                 </span>
@@ -73,7 +83,10 @@
                 <span class="factor__body">
                   <span class="factor__label">{{ factor.label }}</span>
                   <span class="factor__bar-row">
-                    <span class="factor__bar" [style.width.%]="barWidth(factor.impact) * 0.75"></span>
+                    <span
+                      class="factor__bar"
+                      [style.width.%]="barWidth(factor.impact) * 0.75"
+                    ></span>
                     <span class="factor__impact">{{ factor.impact }}%</span>
                   </span>
                 </span>

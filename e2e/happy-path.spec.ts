@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('underwriter finds an account, keeps filters on reload and adds a policy', async ({ page }) => {
+test('underwriter finds an account, keeps filters on reload and adds a policy', async ({
+  page,
+}) => {
   await page.goto('/dashboard');
   await expect(page.getByText(/You have \d+ open tasks?\./)).toBeVisible();
 
@@ -12,13 +14,17 @@ test('underwriter finds an account, keeps filters on reload and adds a policy', 
   await expect(row).toBeVisible();
 
   await page.reload();
-  await expect(accounts.getByRole('searchbox', { name: 'Search accounts' })).toHaveValue('Maritime');
+  await expect(accounts.getByRole('searchbox', { name: 'Search accounts' })).toHaveValue(
+    'Maritime',
+  );
   await expect(row).toBeVisible();
 
   // Account page is prefetched by the resolver.
   await row.click();
   await expect(page).toHaveURL(/\/accounts\/103$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Maritime Logistics Corp' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Maritime Logistics Corp' }),
+  ).toBeVisible();
   await expect(page.getByText('TOTAL (4)')).toBeVisible();
 
   // Add policy: async uniqueness check, then a successful optimistic save.
@@ -39,7 +45,9 @@ test('underwriter finds an account, keeps filters on reload and adds a policy', 
 
   await expect(dialog).toBeHidden();
   await expect(page.getByText(`Policy ${newNumber} added.`)).toBeVisible();
-  await expect(page.getByRole('cell', { name: `Property ${newNumber}`, exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('cell', { name: `Property ${newNumber}`, exact: true }),
+  ).toBeVisible();
   await expect(page.getByText('TOTAL (5)')).toBeVisible();
 });
 
@@ -48,5 +56,7 @@ test('viewer role is kept out of account details by the guard', async ({ page })
   await page.goto('/accounts/103');
   await expect(page).toHaveURL(/\/forbidden\?from=%2Faccounts%2F103$/);
   await page.getByRole('button', { name: 'Switch to underwriter' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Maritime Logistics Corp' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Maritime Logistics Corp' }),
+  ).toBeVisible();
 });

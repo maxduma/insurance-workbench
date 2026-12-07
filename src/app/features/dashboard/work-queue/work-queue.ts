@@ -36,13 +36,25 @@ const STATUS_TONES: Record<WorkItemStatus, Tone> = {
 };
 
 export function parseWorkQueueTab(value: string | null): WorkQueueId {
-  return (WORK_QUEUES as readonly string[]).includes(value ?? '') ? (value as WorkQueueId) : 'assigned';
+  return (WORK_QUEUES as readonly string[]).includes(value ?? '')
+    ? (value as WorkQueueId)
+    : 'assigned';
 }
 
 @Component({
   selector: 'app-work-queue',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, CdkMenuTrigger, CdkMenu, CdkMenuItem, Avatar, Icon, Skeleton, StateMessage, StatusDot],
+  imports: [
+    DatePipe,
+    CdkMenuTrigger,
+    CdkMenu,
+    CdkMenuItem,
+    Avatar,
+    Icon,
+    Skeleton,
+    StateMessage,
+    StatusDot,
+  ],
   templateUrl: './work-queue.html',
   styleUrl: './work-queue.scss',
 })

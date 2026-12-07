@@ -10,10 +10,22 @@ import { ToastService } from './toast-service';
   template: `
     <div class="toasts" aria-live="polite" aria-relevant="additions">
       @for (toast of toasts.toasts(); track toast.id) {
-        <div [class]="'toast toast--' + toast.kind" [attr.role]="toast.kind === 'error' ? 'alert' : 'status'">
-          <app-icon [name]="toast.kind === 'success' ? 'check-circle' : toast.kind === 'error' ? 'alert' : 'info'" />
+        <div
+          [class]="'toast toast--' + toast.kind"
+          [attr.role]="toast.kind === 'error' ? 'alert' : 'status'"
+        >
+          <app-icon
+            [name]="
+              toast.kind === 'success' ? 'check-circle' : toast.kind === 'error' ? 'alert' : 'info'
+            "
+          />
           <p class="toast__message">{{ toast.message }}</p>
-          <button type="button" class="icon-btn" aria-label="Dismiss notification" (click)="toasts.dismiss(toast.id)">
+          <button
+            type="button"
+            class="icon-btn"
+            aria-label="Dismiss notification"
+            (click)="toasts.dismiss(toast.id)"
+          >
             <app-icon name="close" [size]="16" />
           </button>
         </div>

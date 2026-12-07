@@ -20,10 +20,44 @@ const policy = (overrides: Partial<Policy>): Policy => ({
 
 // The Maritime Logistics Corp book from the mockup.
 const maritime = [
-  policy({ id: 1, lob: 'Marine Cargo', expiringTech: 587_500, expiringPremium: 605_000, renewalToTech: 610_000, renewalTech: 620_000, premium: 625_000, lossRatio: 22 }),
-  policy({ id: 2, lob: 'General Liability', expiringTech: 160_000, expiringPremium: 165_000, renewalToTech: 170_000, renewalTech: 172_500, premium: 175_000, lossRatio: 55 }),
-  policy({ id: 3, lob: 'Workers Comp', status: 'Pending', renewalToTech: 73_500, renewalTech: 75_000, premium: 75_000 }),
-  policy({ id: 4, lob: 'Umbrella', expiringTech: 245_000, expiringPremium: 250_000, renewalToTech: 267_500, renewalTech: 270_000, premium: 275_000, lossRatio: 78 }),
+  policy({
+    id: 1,
+    lob: 'Marine Cargo',
+    expiringTech: 587_500,
+    expiringPremium: 605_000,
+    renewalToTech: 610_000,
+    renewalTech: 620_000,
+    premium: 625_000,
+    lossRatio: 22,
+  }),
+  policy({
+    id: 2,
+    lob: 'General Liability',
+    expiringTech: 160_000,
+    expiringPremium: 165_000,
+    renewalToTech: 170_000,
+    renewalTech: 172_500,
+    premium: 175_000,
+    lossRatio: 55,
+  }),
+  policy({
+    id: 3,
+    lob: 'Workers Comp',
+    status: 'Pending',
+    renewalToTech: 73_500,
+    renewalTech: 75_000,
+    premium: 75_000,
+  }),
+  policy({
+    id: 4,
+    lob: 'Umbrella',
+    expiringTech: 245_000,
+    expiringPremium: 250_000,
+    renewalToTech: 267_500,
+    renewalTech: 270_000,
+    premium: 275_000,
+    lossRatio: 78,
+  }),
 ];
 
 describe('policy math', () => {

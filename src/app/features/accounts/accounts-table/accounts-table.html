@@ -35,7 +35,9 @@
       <button type="button" class="btn btn--outline" [cdkMenuTriggerFor]="sortMenu">
         Sort
         @if (sortLabel(); as label) {
-          <span class="visually-hidden">, by {{ label }} {{ query().order === 'asc' ? 'ascending' : 'descending' }}</span>
+          <span class="visually-hidden"
+            >, by {{ label }} {{ query().order === 'asc' ? 'ascending' : 'descending' }}</span
+          >
         }
       </button>
 
@@ -46,7 +48,12 @@
         }
       </button>
 
-      <button type="button" class="btn btn--primary btn--sm btn--new" [disabled]="!canEdit()" (click)="createAccount()">
+      <button
+        type="button"
+        class="btn btn--primary btn--sm btn--new"
+        [disabled]="!canEdit()"
+        (click)="createAccount()"
+      >
         + New
       </button>
     </div>
@@ -70,7 +77,9 @@
         <span class="summary__chip">Grouped by {{ groupLabels[group] }}</span>
       }
       @if (store.isFiltered()) {
-        <button type="button" class="text-link" (click)="store.clearFilters()">Clear filters</button>
+        <button type="button" class="text-link" (click)="store.clearFilters()">
+          Clear filters
+        </button>
       }
     </div>
   }
@@ -85,12 +94,22 @@
     (overlayKeydown)="onFilterKeydown($event, filterButton)"
     (detach)="filterOpen.set(false)"
   >
-    <div class="menu filter-panel" role="dialog" aria-label="Filter accounts" cdkTrapFocus [cdkTrapFocusAutoCapture]="true">
+    <div
+      class="menu filter-panel"
+      role="dialog"
+      aria-label="Filter accounts"
+      cdkTrapFocus
+      [cdkTrapFocusAutoCapture]="true"
+    >
       <fieldset>
         <legend class="menu__label">Status</legend>
         @for (status of statuses; track status) {
           <label class="menu__item">
-            <input type="checkbox" [checked]="query().status.includes(status)" (change)="store.toggleStatus(status)" />
+            <input
+              type="checkbox"
+              [checked]="query().status.includes(status)"
+              (change)="store.toggleStatus(status)"
+            />
             {{ status }}
           </label>
         }
@@ -100,15 +119,32 @@
         <legend class="menu__label">Appetite</legend>
         @for (appetite of appetites; track appetite) {
           <label class="menu__item">
-            <input type="checkbox" [checked]="query().appetite.includes(appetite)" (change)="store.toggleAppetite(appetite)" />
+            <input
+              type="checkbox"
+              [checked]="query().appetite.includes(appetite)"
+              (change)="store.toggleAppetite(appetite)"
+            />
             {{ appetite }}
           </label>
         }
       </fieldset>
       <div class="menu__divider"></div>
       <div class="filter-panel__footer">
-        <button type="button" class="text-link" [disabled]="!store.activeFilterCount()" (click)="store.clearFilters()">Clear all</button>
-        <button type="button" class="btn btn--primary btn--sm" (click)="filterOpen.set(false); filterButton.focus()">Done</button>
+        <button
+          type="button"
+          class="text-link"
+          [disabled]="!store.activeFilterCount()"
+          (click)="store.clearFilters()"
+        >
+          Clear all
+        </button>
+        <button
+          type="button"
+          class="btn btn--primary btn--sm"
+          (click)="filterOpen.set(false); filterButton.focus()"
+        >
+          Done
+        </button>
       </div>
     </div>
   </ng-template>
@@ -117,25 +153,59 @@
     <div class="menu" cdkMenu>
       <p class="menu__label">Sort by</p>
       <div cdkMenuGroup>
-        <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="!query().sort" (cdkMenuItemTriggered)="store.setSort(null)">
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="!query().sort"
+          (cdkMenuItemTriggered)="store.setSort(null)"
+        >
           <span class="menu__check" aria-hidden="true">{{ !query().sort ? '✓' : '' }}</span>
           Default
         </button>
         @for (column of columns; track column.key) {
-          <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="query().sort === column.key" (cdkMenuItemTriggered)="store.setSort(column.key, query().sort === column.key ? query().order : 'asc')">
-            <span class="menu__check" aria-hidden="true">{{ query().sort === column.key ? '✓' : '' }}</span>
+          <button
+            type="button"
+            class="menu__item"
+            cdkMenuItemRadio
+            [cdkMenuItemChecked]="query().sort === column.key"
+            (cdkMenuItemTriggered)="
+              store.setSort(column.key, query().sort === column.key ? query().order : 'asc')
+            "
+          >
+            <span class="menu__check" aria-hidden="true">{{
+              query().sort === column.key ? '✓' : ''
+            }}</span>
             {{ column.label }}
           </button>
         }
       </div>
       <div class="menu__divider"></div>
       <div cdkMenuGroup>
-        <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="query().order === 'asc'" [cdkMenuItemDisabled]="!query().sort" (cdkMenuItemTriggered)="store.setSort(query().sort, 'asc')">
-          <span class="menu__check" aria-hidden="true">{{ query().order === 'asc' ? '✓' : '' }}</span>
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="query().order === 'asc'"
+          [cdkMenuItemDisabled]="!query().sort"
+          (cdkMenuItemTriggered)="store.setSort(query().sort, 'asc')"
+        >
+          <span class="menu__check" aria-hidden="true">{{
+            query().order === 'asc' ? '✓' : ''
+          }}</span>
           Ascending
         </button>
-        <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="query().order === 'desc'" [cdkMenuItemDisabled]="!query().sort" (cdkMenuItemTriggered)="store.setSort(query().sort, 'desc')">
-          <span class="menu__check" aria-hidden="true">{{ query().order === 'desc' ? '✓' : '' }}</span>
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="query().order === 'desc'"
+          [cdkMenuItemDisabled]="!query().sort"
+          (cdkMenuItemTriggered)="store.setSort(query().sort, 'desc')"
+        >
+          <span class="menu__check" aria-hidden="true">{{
+            query().order === 'desc' ? '✓' : ''
+          }}</span>
           Descending
         </button>
       </div>
@@ -146,13 +216,27 @@
     <div class="menu" cdkMenu>
       <p class="menu__label">Group by</p>
       <div cdkMenuGroup>
-        <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="!query().group" (cdkMenuItemTriggered)="store.setGroup(null)">
+        <button
+          type="button"
+          class="menu__item"
+          cdkMenuItemRadio
+          [cdkMenuItemChecked]="!query().group"
+          (cdkMenuItemTriggered)="store.setGroup(null)"
+        >
           <span class="menu__check" aria-hidden="true">{{ !query().group ? '✓' : '' }}</span>
           No grouping
         </button>
         @for (field of groupFields; track field) {
-          <button type="button" class="menu__item" cdkMenuItemRadio [cdkMenuItemChecked]="query().group === field" (cdkMenuItemTriggered)="store.setGroup(field)">
-            <span class="menu__check" aria-hidden="true">{{ query().group === field ? '✓' : '' }}</span>
+          <button
+            type="button"
+            class="menu__item"
+            cdkMenuItemRadio
+            [cdkMenuItemChecked]="query().group === field"
+            (cdkMenuItemTriggered)="store.setGroup(field)"
+          >
+            <span class="menu__check" aria-hidden="true">{{
+              query().group === field ? '✓' : ''
+            }}</span>
             {{ groupLabels[field] }}
           </button>
         }
@@ -160,11 +244,23 @@
     </div>
   </ng-template>
 
-  <div class="table-wrap scroll-x" [class.is-reloading]="store.status() === 'loading' && store.hasData()">
+  <div
+    class="table-wrap scroll-x"
+    [class.is-reloading]="store.status() === 'loading' && store.hasData()"
+  >
     @if (store.status() === 'error' && !store.hasData()) {
-      <app-state-message kind="error" [message]="store.error() ?? ''" [retryable]="true" (retry)="store.reload()" />
+      <app-state-message
+        kind="error"
+        [message]="store.error() ?? ''"
+        [retryable]="true"
+        (retry)="store.reload()"
+      />
     } @else {
-      <table class="data-table" [attr.aria-busy]="store.status() === 'loading'" [attr.aria-labelledby]="uid + '-title'">
+      <table
+        class="data-table"
+        [attr.aria-busy]="store.status() === 'loading'"
+        [attr.aria-labelledby]="uid + '-title'"
+      >
         <thead>
           <tr>
             @for (column of columns; track column.key) {
@@ -172,7 +268,10 @@
                 <button type="button" class="sort-btn" (click)="store.cycleSort(column.key)">
                   {{ column.label }}
                   @if (query().sort === column.key) {
-                    <app-icon [name]="query().order === 'asc' ? 'chevron-up' : 'chevron-down'" [size]="14" />
+                    <app-icon
+                      [name]="query().order === 'asc' ? 'chevron-up' : 'chevron-down'"
+                      [size]="14"
+                    />
                   }
                 </button>
               </th>
@@ -217,11 +316,21 @@
                   <td class="num premium">{{ account.premium | compactCurrency }}</td>
                   <td class="num">{{ account.ratedPremium | compactCurrency }}</td>
                   <td>
-                    <app-badge [tone]="lossRatioTone(account.lossRatio)">{{ account.lossRatio }}%</app-badge>
+                    <app-badge [tone]="lossRatioTone(account.lossRatio)"
+                      >{{ account.lossRatio }}%</app-badge
+                    >
                   </td>
-                  <td><app-badge variant="soft">{{ account.appetite }}</app-badge></td>
-                  <td><app-status-dot [tone]="statusTone[account.status]">{{ account.status }}</app-status-dot></td>
-                  <td><app-badge variant="outline">{{ account.triage }}</app-badge></td>
+                  <td>
+                    <app-badge variant="soft">{{ account.appetite }}</app-badge>
+                  </td>
+                  <td>
+                    <app-status-dot [tone]="statusTone[account.status]">{{
+                      account.status
+                    }}</app-status-dot>
+                  </td>
+                  <td>
+                    <app-badge variant="outline">{{ account.triage }}</app-badge>
+                  </td>
                   <td><app-winnability-meter [score]="account.winnability" /></td>
                   <td class="actions">
                     <button
