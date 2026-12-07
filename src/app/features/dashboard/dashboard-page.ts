@@ -36,7 +36,8 @@ import { WorkQueue } from './work-queue/work-queue';
       grid-area: accounts;
       margin-top: var(--space-6);
     }
-    @media (max-width: 1360px) {
+    /* Below ~1500px the three-column row leaves the Work Queue too narrow for its table. */
+    @media (max-width: 1500px) {
       .dashboard {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-areas:
